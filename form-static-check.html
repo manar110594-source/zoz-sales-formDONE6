@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة ZOZ | استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FDF7FA;
+      color: #1F121D;
+    }
+    .zoz-header-gradient {
+      background: linear-gradient(135deg, #380E30 0%, #561449 55%, #6A1B5B 100%);
+    }
+    .zoz-card {
+      background: #FFFFFF;
+      border: 1px solid #D8BFD2;
+      box-shadow: 0 10px 30px -10px rgba(86, 20, 73, 0.12);
+    }
+    .zoz-input:focus {
+      outline: none;
+      border-color: #561449;
+      box-shadow: 0 0 0 3px rgba(86, 20, 73, 0.15);
+    }
+    .source-card {
+      transition: all 0.2s ease;
+    }
+    .source-card.selected {
+      border-color: #561449;
+      background-color: #F7E8F0;
+      box-shadow: 0 4px 12px rgba(86, 20, 73, 0.14);
+    }
+    .chip-btn {
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      background-color: #561449;
+      color: #FFFFFF;
+      border-color: #561449;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Branded Header -->
+  <header class="zoz-header-gradient text-white shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 text-center sm:text-right">
+          <div class="w-20 h-20 rounded-2xl bg-[#561449] border-2 border-white/25 flex items-center justify-center shadow-inner shrink-0 p-2.5">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار شركة ZOZ">
+              <rect x="24" y="16" width="13" height="13" transform="rotate(45 24 16)" fill="#FFFFFF"/>
+              <rect x="96" y="16" width="13" height="13" transform="rotate(45 96 16)" fill="#FFFFFF"/>
+              <path d="M24 38V74C24 89 35 100 50 100H55L47 89H49C40 89 35 83 35 74V46L24 38Z" fill="#FFFFFF"/>
+              <path d="M96 38V74C96 89 85 100 70 100H65L73 89H71C80 89 85 83 85 74V46L96 38Z" fill="#FFFFFF"/>
+              <path d="M43 24H77V64C77 77 67 86 54 86H44L52 75H55C62 75 66 70 66 63V56H43V24ZM54 35V46H66V35H54Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2 border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              التقديم متاح الآن • 16 مندوب مبيعات ميداني
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">شركة ZOZ</h1>
+            <p class="text-white/85 text-sm sm:text-base mt-1 font-medium">استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales)</p>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 w-full sm:w-auto text-center sm:text-right">
+          <div class="font-bold text-white/95">المناطق المستهدفة:</div>
+          <div class="text-white/90 font-semibold">مصر الجديدة • مدينة نصر • 6 أكتوبر • المعادي • المهندسين</div>
+          <div class="pt-1 border-t border-white/15 text-white/80 text-xs" dir="ltr">HR: 01041888484</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- Success Banner -->
+    <div id="successView" class="hidden zoz-card rounded-3xl p-8 text-center space-y-5">
+      <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-4xl shadow-sm">
+        ✓
+      </div>
+      <h2 class="text-2xl font-extrabold text-[#561449]">تم استلام طلبكم بنجاح!</h2>
+      <p class="text-gray-600 max-w-lg mx-auto leading-relaxed">
+        نشكركم على اهتمامكم بالانضمام إلى فريق عمل <strong class="text-[#561449]">شركة ZOZ</strong>. تم تسجيل بياناتكم بنجاح، وسيقوم فريق الموارد البشرية بالتواصل معكم في أقرب وقت لتأكيد موعد المقابلة الشخصية.
+      </p>
+      <div id="syncStatusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#F7E8F0] text-[#561449] border border-[#D8BFD2]">
+        حالة الإرسال: جاري المزامنة...
+      </div>
+      <div id="submittedSummary" class="max-w-md mx-auto bg-[#FDF7FA] border border-[#D8BFD2] rounded-2xl p-4 text-right text-sm space-y-1.5 text-gray-700"></div>
+      <div class="pt-2">
+        <button type="button" onclick="resetFormView()" class="px-6 py-3 rounded-xl bg-[#561449] hover:bg-[#380E30] text-white font-bold text-sm transition shadow-md cursor-pointer">
+          تسجيل طلب جديد
+        </button>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <form id="zozForm" class="zoz-card rounded-3xl p-6 sm:p-8 space-y-8" onsubmit="handleFormSubmit(event)">
+
+      <!-- Section 1: Basic Info & Qualification -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3 border-b border-[#D8BFD2] pb-3">
+          <span class="w-8 h-8 rounded-lg bg-[#561449] text-white font-bold flex items-center justify-center text-sm">1</span>
+          <div>
+            <h2 class="text-lg font-extrabold text-[#561449]">البيانات الشخصية والمؤهل الدراسي</h2>
+            <p class="text-xs text-gray-500">يرجى إدخال بياناتكم الشخصية وتفاصيل المؤهل الدراسي بدقة</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fullName" class="block text-sm font-bold text-gray-800 mb-1.5">الاسم بالكامل <span class="text-red-600">*</span></label>
+            <input type="text" id="fullName" required placeholder="مثال: أحمد محمد محمود"
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white" />
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-bold text-gray-800 mb-1.5">رقم الهاتف المحمول (يفضل واتساب) <span class="text-red-600">*</span></label>
+            <input type="tel" id="phone" required placeholder="01xxxxxxxxx" maxlength="15" dir="ltr"
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white text-right" />
+          </div>
+
+          <div>
+            <label for="age" class="block text-sm font-bold text-gray-800 mb-1.5">السن <span class="text-red-600">*</span></label>
+            <input type="number" id="age" required min="18" max="60" placeholder="مثال: 25"
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white" />
+          </div>
+
+          <div>
+            <label for="qualification" class="block text-sm font-bold text-gray-800 mb-1.5">المؤهل الدراسي <span class="text-red-600">*</span></label>
+            <select id="qualification" required class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">-- اختر المؤهل الدراسي --</option>
+              <option value="مؤهل عالي (بكالوريوس / ليسانس)">مؤهل عالي (بكالوريوس / ليسانس)</option>
+              <option value="مؤهل فوق متوسط (معهد سنتين)">مؤهل فوق متوسط (معهد سنتين)</option>
+              <option value="مؤهل متوسط (دبلوم / ثانوية)">مؤهل متوسط (دبلوم / ثانوية)</option>
+              <option value="طالب جامعي">طالب جامعي</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="qualificationDetails" class="block text-sm font-bold text-gray-800 mb-1.5">تفاصيل المؤهل الدراسي (الكلية / المعهد / التخصص / الفرقة الدراسية) <span class="text-red-600">*</span></label>
+            <input type="text" id="qualificationDetails" required placeholder="مثال: بكالوريوس تجارة قسم إدارة أعمال — أو ليسانس حقوق — أو طالب بالفرقة الثالثة نظم ومعلومات"
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Location & Experience -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3 border-b border-[#D8BFD2] pb-3">
+          <span class="w-8 h-8 rounded-lg bg-[#561449] text-white font-bold flex items-center justify-center text-sm">2</span>
+          <div>
+            <h2 class="text-lg font-extrabold text-[#561449]">نطاق العمل الجغرافي والخبرة المهنية</h2>
+            <p class="text-xs text-gray-500">يرجى تحديد المنطقة المطلوبة للعمل ومستوى الخبرة وأنسب موعد لإجراء المقابلة الشخصية</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="zone" class="block text-sm font-bold text-gray-800 mb-1.5">المنطقة المطلوبة للعمل <span class="text-red-600">*</span></label>
+            <select id="zone" required onchange="toggleOtherZone()" class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">-- اختر المنطقة المستهدفة --</option>
+              <option value="مصر الجديدة">مصر الجديدة</option>
+              <option value="مدينة نصر">مدينة نصر</option>
+              <option value="السادس من أكتوبر">السادس من أكتوبر</option>
+              <option value="المعادي">المعادي</option>
+              <option value="المهندسين">المهندسين</option>
+              <option value="أخرى">منطقة أخرى (يرجى تحديد المنطقة)</option>
+            </select>
+          </div>
+
+          <div id="otherZoneWrapper" class="hidden">
+            <label for="otherZoneInput" class="block text-sm font-bold text-gray-800 mb-1.5">يرجى تحديد المنطقة الأخرى المطلوبة للعمل <span class="text-red-600">*</span></label>
+            <input type="text" id="otherZoneInput" placeholder="مثال: التجمع الخامس / شبرا / حلوان / الدقي..."
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white" />
+          </div>
+
+          <div>
+            <label for="experienceLevel" class="block text-sm font-bold text-gray-800 mb-1.5">مستوى الخبرة <span class="text-red-600">*</span></label>
+            <select id="experienceLevel" required class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="">-- اختر مستوى الخبرة --</option>
+              <option value="حديث التخرج / بدون خبرة">حديث التخرج / بدون خبرة</option>
+              <option value="أقل من سنة">أقل من سنة</option>
+              <option value="من سنة إلى 3 سنوات">من سنة إلى 3 سنوات</option>
+              <option value="أكثر من 3 سنوات">أكثر من 3 سنوات</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="address" class="block text-sm font-bold text-gray-800 mb-1.5">العنوان التفصيلي / محل الإقامة <span class="text-red-600">*</span></label>
+            <input type="text" id="address" required placeholder="مثال: شارع عباس العقاد - مدينة نصر"
+              class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="preferredTime" class="block text-sm font-bold text-gray-800 mb-1.5">أنسب موعد لإجراء المقابلة الشخصية (الإنترفيو) <span class="text-red-600">*</span></label>
+            <select id="preferredTime" required class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white">
+              <option value="في أي وقت بين 12 ظهراً و 4 عصراً">في أي وقت بين 12 ظهراً و 4 عصراً</option>
+              <option value="من 12:00 ظهراً إلى 2:00 ظهراً">من 12:00 ظهراً إلى 2:00 ظهراً</option>
+              <option value="من 2:00 ظهراً إلى 4:00 عصراً">من 2:00 ظهراً إلى 4:00 عصراً</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="experience" class="block text-sm font-bold text-gray-800 mb-1.5">الخبرات السابقة في مجال المبيعات (Outdoor / Indoor / Telesales) <span class="text-red-600">*</span></label>
+          <textarea id="experience" rows="3" required placeholder="يرجى ذكر الشركات التي عملتم بها ومدة الخبرة باختصار، أو كتابة (حديث التخرج / بدون خبرة سابقة)..."
+            class="zoz-input w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white"></textarea>
+        </div>
+      </section>
+
+      <!-- Section 3: Acquisition Source & Specific Group Tracking -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3 border-b border-[#D8BFD2] pb-3">
+          <span class="w-8 h-8 rounded-lg bg-[#561449] text-white font-bold flex items-center justify-center text-sm">3</span>
+          <div>
+            <h2 class="text-lg font-extrabold text-[#561449]">مصدر التعرف على الوظيفة</h2>
+            <p class="text-xs text-gray-500">يرجى اختيار المنصة وتحديد اسم المجموعة أو القناة التي تم الاطلاع على الإعلان من خلالها</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="sourceCardsGrid">
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="فيسبوك">
+            <input type="radio" name="leadSource" value="فيسبوك" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" required />
+            <div>
+              <div class="font-bold text-sm text-gray-900">فيسبوك (Facebook)</div>
+              <div class="text-[11px] text-gray-500">مجموعة أو صفحة توظيف</div>
+            </div>
+          </label>
+
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="واتساب">
+            <input type="radio" name="leadSource" value="واتساب" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" />
+            <div>
+              <div class="font-bold text-sm text-gray-900">واتساب (WhatsApp)</div>
+              <div class="text-[11px] text-gray-500">مجموعة توظيف أو رسالة</div>
+            </div>
+          </label>
+
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="تليجرام">
+            <input type="radio" name="leadSource" value="تليجرام" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" />
+            <div>
+              <div class="font-bold text-sm text-gray-900">تليجرام (Telegram)</div>
+              <div class="text-[11px] text-gray-500">قناة أو مجموعة وظائف</div>
+            </div>
+          </label>
+
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="لينكدإن">
+            <input type="radio" name="leadSource" value="لينكدإن" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" />
+            <div>
+              <div class="font-bold text-sm text-gray-900">لينكدإن (LinkedIn)</div>
+              <div class="text-[11px] text-gray-500">إعلان وظيفة أو منشور</div>
+            </div>
+          </label>
+
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="ترشيح / إحالة">
+            <input type="radio" name="leadSource" value="ترشيح / إحالة" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" />
+            <div>
+              <div class="font-bold text-sm text-gray-900">ترشيح من صديق / موظف</div>
+              <div class="text-[11px] text-gray-500">ترشيح داخلي أو معرفة</div>
+            </div>
+          </label>
+
+          <label class="source-card cursor-pointer rounded-2xl border-2 border-gray-200 p-3.5 flex items-center gap-3" data-source="أخرى">
+            <input type="radio" name="leadSource" value="أخرى" class="accent-[#561449] w-4 h-4" onchange="onSourceSelect(this.value)" />
+            <div>
+              <div class="font-bold text-sm text-gray-900">مصدر آخر</div>
+              <div class="text-[11px] text-gray-500">منصة توظيف أو إعلان آخر</div>
+            </div>
+          </label>
+        </div>
+
+        <div id="groupDetailBox" class="hidden rounded-2xl bg-[#FDF7FA] border-2 border-[#D8BFD2] p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <label for="groupName" id="groupNameLabel" class="block text-sm font-extrabold text-[#561449]">
+              اسم المجموعة / القناة / المصدر التفصيلي <span class="text-red-600">*</span>
+            </label>
+            <span class="text-xs text-[#7A2468] font-semibold">يساعدنا في تقييم قنوات التوظيف</span>
+          </div>
+
+          <input type="text" id="groupName" required placeholder="يرجى كتابة اسم المجموعة أو القناة أو جهة الترشيح..."
+            class="zoz-input w-full px-4 py-3 rounded-xl border border-[#D8BFD2] text-sm bg-white" />
+
+          <div id="quickChipsContainer" class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs text-gray-500 font-semibold">اختيار سريع:</span>
+            <div id="quickChipsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="pt-2">
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;" />
+        <button type="submit" id="submitBtn"
+          class="w-full py-4 px-6 rounded-2xl zoz-header-gradient hover:opacity-95 text-white font-extrabold text-base sm:text-lg shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>إرسال طلب التقديم</span>
+          <span>←</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- HR Settings & Analytics Panel (Hidden & Locked behind HR Passcode) -->
+    <section id="hrSettingsPanel" style="display: none;" class="zoz-card rounded-2xl p-5 text-sm space-y-5">
+      <div class="flex items-center justify-between border-b border-[#D8BFD2] pb-3">
+        <h2 class="font-bold text-[#561449]">متابعة مصادر التقديم ومؤشر أكثر المجموعات استقطاباً للمتقدمين (خاص بـ HR)</h2>
+        <button type="button" onclick="lockHrPanel()" class="text-xs text-red-600 underline cursor-pointer">قفل اللوحة</button>
+      </div>
+
+      <div class="mt-2 space-y-5">
+        <div class="rounded-2xl bg-[#FDF7FA] border border-[#D8BFD2] p-4 text-xs text-gray-700 leading-7">
+          <strong class="text-[#561449]">الربط مع PeopleCore HR نشط.</strong>
+          يتم إرسال طلبات التقديم مباشرة إلى قاعدة بيانات PeopleCore، ولا يلزم إدخال رابط Google Apps Script أو تعديل إعدادات الشيت من هنا.
+        </div>
+        <div class="bg-[#FDF7FA] rounded-2xl p-4 border border-[#D8BFD2] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-[#561449] text-sm">أكثر المجموعات استقطاباً للمتقدمين</h3>
+            <span id="totalLeadsCounter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#561449] text-white">0 تقديم</span>
+          </div>
+          <div id="topGroupsList" class="space-y-2 text-xs text-gray-600">
+            لا توجد بيانات مسجلة بعد على هذا المتصفح.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-gray-500 py-6 space-y-2">
+    <div>© شركة ZOZ — إدارة الموارد البشرية (HR)</div>
+    <div>
+      <button type="button" onclick="openHrPanel()" class="text-xs text-gray-400 underline hover:text-[#561449] cursor-pointer">
+        دخول HR
+      </button>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
