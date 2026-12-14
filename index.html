@@ -566,7 +566,7 @@
       }
 
       const waDigits = formatEgyptianWhatsApp(phone);
-      const waMessage = `مرحباً ${name}، نتشرف بالتواصل معك من شركة ZOZ بخصوص طلب وظيفة مندوب مبيعات`;
+      const waMessage = `Hello ${name}, we are pleased to contact you from ZOZ Company regarding your application for the Sales Representative position.`;
       const whatsappLink = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMessage)}` : "";
       const whatsappFormula = whatsappLink ? `=HYPERLINK("${whatsappLink}", "تواصل واتساب 💬")` : "";
       const payload = {
