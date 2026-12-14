@@ -4,34 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة ZOZ | استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              cairo: ['Cairo', 'sans-serif'],
-            },
-            colors: {
-              zoz: {
-                dark: '#380E30',
-                primary: '#561449',
-                secondary: '#4B153F',
-                accent: '#7A2468',
-                light: '#FDF7FA',
-                blush: '#F7E8F0',
-                border: '#D8BFD2'
-              }
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            zoz: {
+              dark: '#380E30',
+              primary: '#561449',
+              secondary: '#4B153F',
+              accent: '#7A2468',
+              light: '#FDF7FA',
+              blush: '#F7E8F0',
+              border: '#D8BFD2'
             }
           }
         }
-      };
-    }
+      }
+    };
   </script>
+  <script src="https://cdn.tailwindcss.com" defer></script>
   <style>
     body {
       font-family: 'Cairo', sans-serif;
@@ -486,7 +483,11 @@
         groupName: groupName.trim(),
         timestamp: new Date().toISOString()
       });
-      localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(stats));
+      try {
+        localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(stats));
+      } catch (e) {
+        // Local statistics are optional; never block a successful PeopleCore submission.
+      }
       renderGroupStats();
     }
 
@@ -638,8 +639,10 @@
     } else {
       removeStrayNewlineMarkers();
     }
-    const strayMarkerObserver = new MutationObserver(removeStrayNewlineMarkers);
-    strayMarkerObserver.observe(document.body, { childList: true, subtree: true });
+    if (typeof MutationObserver !== "undefined") {
+      const strayMarkerObserver = new MutationObserver(removeStrayNewlineMarkers);
+      strayMarkerObserver.observe(document.body, { childList: true, subtree: true });
+    }
 
     function resetFormView() {
       document.getElementById("zozForm").reset();
