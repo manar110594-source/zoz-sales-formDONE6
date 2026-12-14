@@ -622,6 +622,25 @@
       }
     }
 
+    // Remove any stray visible newline marker accidentally rendered as page text.
+    function removeStrayNewlineMarkers() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const remove = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const value = (node.nodeValue || "").trim();
+        if (value === "\\n" || value === "/n" || value === "\\\\n") remove.push(node);
+      }
+      remove.forEach(node => node.parentNode && node.parentNode.removeChild(node));
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", removeStrayNewlineMarkers, { once: true });
+    } else {
+      removeStrayNewlineMarkers();
+    }
+    const strayMarkerObserver = new MutationObserver(removeStrayNewlineMarkers);
+    strayMarkerObserver.observe(document.body, { childList: true, subtree: true });
+
     function resetFormView() {
       document.getElementById("zozForm").reset();
       document.getElementById("otherZoneWrapper").classList.add("hidden");
