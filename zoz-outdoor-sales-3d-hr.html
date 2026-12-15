@@ -72,10 +72,11 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 <footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
 </main>
 <div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="closeHR()">إغلاق ✕</button></div>
-<div id="hrLogin" class="hrlogin"><p>أدخلي رمز دخول HR لعرض التحليلات وإعدادات الربط.</p><input id="hrPassword" type="password" placeholder="رمز دخول HR"><button class="btn send" onclick="loginHR()">دخول</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
+<div id="hrLogin" class="hrlogin"><p>سجّلي الدخول بحساب HR المعتمد على Supabase.</p><input id="hrEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
 <div id="hrDashboard" hidden>
-<div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>طلبات مسجلة على هذا المتصفح</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
-<div class="hrsection"><h3>تحليل مصادر التقديم</h3><div id="sourceBars"></div><p>ملاحظة: التحليل الحالي يعرض الطلبات المسجلة محليًا على نفس المتصفح فقط. لعرض كل الطلبات من كل الأجهزة، يلزم تفعيل نقطة قراءة تقارير آمنة في السيرفر أو إعداد تقارير مركزية في Google Sheets.</p></div>
+<div class="hrrow" style="justify-content:flex-end"><button class="btn clear" onclick="logoutHR()">تسجيل الخروج</button></div>
+<div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
+<div class="hrsection"><h3>تحليل مصادر التقديم</h3><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
 <div class="hrsection"><h3>إعدادات الربط الخارجي</h3><p>ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.</p>
 <label>رابط Google Apps Script / Webhook</label><input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
 <div class="hrrow"><button class="btn send" onclick="saveWebhook()">حفظ رابط الربط</button><button class="btn clear" onclick="copyFormLink()">نسخ رابط الفورم</button><span id="webhookStatus" style="font-size:12px"></span></div>
@@ -83,11 +84,15 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 </div>
 <div class="hrsection"><h3>بيانات المتصفح</h3><div class="hrrow"><button class="btn clear" onclick="exportLeads()">تنزيل CSV</button><button class="btn clear" onclick="clearLocalStats()">مسح الإحصائيات المحلية</button></div></div>
 </div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://siaumvumrujtlfvgtamk.supabase.co";
+const SUPABASE_KEY="sb_publishable_E2UlcKpwlf1WZeJZ-Wo1_wb_kZS_Yr1";
+const TENANT_ID="d47c37b0-38f0-41b7-857b-30ec9c9c2ee3";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let centralLeads=[];
 const form=document.getElementById('applicationForm'),zone=document.getElementById('zone'),otherWrap=document.getElementById('otherZoneWrap'),otherZone=document.getElementById('otherZone'),source=document.getElementById('source'),sourceGroup=document.getElementById('sourceGroup'),groupOtherWrap=document.getElementById('groupOtherWrap'),groupOther=document.getElementById('groupOther'),statusBox=document.getElementById('status'),submitBtn=document.getElementById('submitBtn');
-const LEADS_KEY='zoz_outdoor_sales_leads_v1',HOOK_KEY='zoz_outdoor_sales_webhook_v1',HR_CODE='ZOZ2026';
-function getLeads(){try{return JSON.parse(localStorage.getItem(LEADS_KEY)||'[]')}catch{return []}}
-function saveLead(d){const a=getLeads();a.push(d);localStorage.setItem(LEADS_KEY,JSON.stringify(a))}
+const HOOK_KEY='zoz_outdoor_sales_webhook_v1';
 zone.addEventListener('change',()=>{const show=zone.value==='أخرى';otherWrap.hidden=!show;otherZone.required=show;if(!show)otherZone.value=''});
 const sourceChoices={
 'فيسبوك (Facebook)':['وظائف القاهرة الكبرى','وظائف مدينة نصر ومصر الجديدة','وظائف المعادي وحلوان','وظائف 6 أكتوبر والشيخ زايد','وظائف المهندسين والدقي والعجوزة','فرص عمل للشباب وحديثي التخرج','وظائف مبيعات وتسويق','جروب وظائف عام على فيسبوك'],
@@ -101,16 +106,40 @@ source.addEventListener('change',updateSourceGroups);sourceGroup.addEventListene
 form.addEventListener('reset',()=>setTimeout(()=>{otherWrap.hidden=true;otherZone.required=false;sourceGroup.innerHTML='<option value=\"\">اختاري مصدر الإعلان أولاً</option>';sourceGroup.disabled=true;sourceGroup.required=false;groupOtherWrap.hidden=true;groupOther.required=false},0));
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form).entries());d.zone=zone.value==='أخرى'?otherZone.value:zone.value;d.groupName=sourceGroup.value==='__other__'?groupOther.value:sourceGroup.value;d.fullName=d.name;d.website=location.href;d.submittedAt=new Date().toISOString();submitBtn.disabled=true;submitBtn.textContent='جارٍ إرسال الطلب...';statusBox.style.display='block';statusBox.textContent='جارٍ تسجيل بيانات التقديم...';
 try{const res=await fetch('https://siaumvumrujtlfvgtamk.supabase.co/functions/v1/zoz-recruitment-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const result=await res.json().catch(()=>({}));if(!res.ok||result.ok!==true)throw new Error('تعذر تأكيد تسجيل الطلب. برجاء المحاولة مرة أخرى.');
-saveLead(d);
 const hook=localStorage.getItem(HOOK_KEY);if(hook){try{await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});statusBox.textContent='تم تسجيل الطلب في نظام ZOZ وإرسال نسخة إلى رابط الربط المحفوظ.'}catch{statusBox.textContent='تم تسجيل الطلب في نظام ZOZ، وتعذر تأكيد إرسال نسخة رابط الربط الخارجي.'}}else{statusBox.textContent='تم استلام طلب التقديم وتسجيله بنجاح. سيتم فتح واتساب برسالة تأكيد جاهزة.'}const waText='تأكيد تقديم طلب توظيف لدى شركة ZOZ%0Aأؤكد أنني قمت بإرسال استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales) بنجاح.%0Aالاسم: '+encodeURIComponent(d.name)+'%0Aرقم الهاتف: '+encodeURIComponent(d.phone)+'%0Aالمنطقة: '+encodeURIComponent(d.zone)+'%0Aمصدر الإعلان: '+encodeURIComponent(d.source)+'%0Aاسم الجروب/القناة: '+encodeURIComponent(d.groupName||'غير محدد')+'%0Aرقم متابعة HR: 01041888484';setTimeout(()=>{window.location.href='https://wa.me/201041888484?text='+waText},900);form.reset();
 }catch(err){statusBox.textContent=err.message||'حدث خطأ أثناء الإرسال. حاول مرة أخرى.'}finally{submitBtn.disabled=false;submitBtn.textContent='إرسال طلب التقديم　➜'}});
-function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrPassword').value='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
+function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrEmail').value='';document.getElementById('hrPassword').value='';document.getElementById('hrError').textContent='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
 function closeHR(){document.getElementById('hrOverlay').style.display='none'}
-function loginHR(){if(document.getElementById('hrPassword').value!==HR_CODE){document.getElementById('hrError').textContent='رمز الدخول غير صحيح';return}document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;document.getElementById('webhookUrl').value=localStorage.getItem(HOOK_KEY)||'';renderAnalytics()}
-function renderAnalytics(){const a=getLeads(),counts={};a.forEach(x=>{const s=x.source||'غير محدد';counts[s]=(counts[s]||0)+1});const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);document.getElementById('totalCount').textContent=a.length;document.getElementById('topSource').textContent=sorted[0]?.[0]||'—';document.getElementById('groupsCount').textContent=new Set(a.map(x=>x.groupName).filter(Boolean)).size;const max=sorted[0]?.[1]||1;document.getElementById('sourceBars').innerHTML=sorted.length?sorted.map(([s,n])=>'<div class="barrow"><span>'+escapeHTML(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<p>لا توجد طلبات مسجلة محليًا حتى الآن.</p>'}
+async function loginHR(){
+ const email=document.getElementById('hrEmail').value.trim(),password=document.getElementById('hrPassword').value;
+ const err=document.getElementById('hrError');err.textContent='';
+ if(!email||!password){err.textContent='اكتبي البريد الإلكتروني وكلمة المرور.';return}
+ const btn=document.querySelector('#hrLogin button');btn.disabled=true;btn.textContent='جارٍ التحقق...';
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  const {data:rows,error:readError}=await db.from('candidate_submissions').select('id,submitted_at,full_name,phone,position_applied,source,area,data,duplicate_status,is_duplicate').eq('tenant_id',TENANT_ID).order('submitted_at',{ascending:false}).limit(2000);
+  if(readError)throw readError;
+  centralLeads=rows||[];
+  document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;
+  document.getElementById('webhookUrl').value=localStorage.getItem(HOOK_KEY)||'';
+  renderAnalytics();
+ }catch(e){await db.auth.signOut();err.textContent=e.message==='Invalid login credentials'?'بيانات الدخول غير صحيحة.':'تعذر الدخول أو قراءة الطلبات: '+(e.message||'تحققي من صلاحيات حساب HR.')}
+ finally{btn.disabled=false;btn.textContent='دخول آمن'}
+}
+async function logoutHR(){await db.auth.signOut();centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value=''}
+function renderAnalytics(){
+ const a=centralLeads,counts={};a.forEach(x=>{const s=x.source||x.data?.source||'غير محدد';counts[s]=(counts[s]||0)+1});
+ const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);
+ document.getElementById('totalCount').textContent=a.length;
+ document.getElementById('topSource').textContent=sorted[0]?.[0]||'—';
+ document.getElementById('groupsCount').textContent=new Set(a.map(x=>x.data?.groupName||x.data?.sourceGroup).filter(Boolean)).size;
+ const max=sorted[0]?.[1]||1;
+ document.getElementById('sourceBars').innerHTML=sorted.length?sorted.map(([s,n])=>'<div class="barrow"><span>'+escapeHTML(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<p>لا توجد طلبات في قاعدة البيانات حتى الآن.</p>';
+}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveWebhook(){const v=document.getElementById('webhookUrl').value.trim();if(v&&!/^https:\/\//i.test(v)){document.getElementById('webhookStatus').textContent='الرابط يجب أن يبدأ بـ https://';return}if(v)localStorage.setItem(HOOK_KEY,v);else localStorage.removeItem(HOOK_KEY);document.getElementById('webhookStatus').textContent=v?'تم حفظ رابط الربط على هذا المتصفح':'تم مسح رابط الربط'}
 function copyFormLink(){navigator.clipboard?.writeText(location.href);document.getElementById('webhookStatus').textContent='تم نسخ رابط الفورم'}
-function exportLeads(){const a=getLeads();if(!a.length){alert('لا توجد بيانات محلية للتنزيل');return}const cols=['name','phone','age','qualification','qualificationDetails','zone','experienceLevel','address','preferredTime','experience','source','groupName','submittedAt'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]||'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-local-applications.csv';l.click();URL.revokeObjectURL(u)}
-function clearLocalStats(){if(confirm('مسح كل الإحصائيات المحلية من هذا المتصفح؟')){localStorage.removeItem(LEADS_KEY);renderAnalytics()}}
+function exportLeads(){const a=centralLeads;if(!a.length){alert('لا توجد طلبات متاحة للتنزيل');return}const cols=['submitted_at','full_name','phone','position_applied','source','area','duplicate_status'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-central-applications.csv';l.click();URL.revokeObjectURL(u)}
+function clearLocalStats(){alert('لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.')}
 </script></body></html>
