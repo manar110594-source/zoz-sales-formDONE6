@@ -71,10 +71,10 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 </form></div>
 <footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
 </main>
-<div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="closeHR()">إغلاق ✕</button></div>
+<div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="logoutHR()">تسجيل الخروج</button></div>
 <div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR"><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
 <div id="hrDashboard" hidden>
-<div class="hrrow" style="justify-content:flex-end"><button class="btn clear" onclick="logoutHR()">تسجيل الخروج</button></div>
+
 <div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
 <div class="hrsection"><h3>تحليل مصادر التقديم</h3><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
 <div class="hrsection"><h3>إعدادات الربط الخارجي</h3><p>ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.</p>
@@ -126,7 +126,7 @@ async function loginHR(){
  }catch(e){err.textContent=e.message||'تعذر الدخول.'}
  finally{btn.disabled=false;btn.textContent='دخول آمن'}
 }
-async function logoutHR(){await db.auth.signOut();centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value=''}
+async function logoutHR(){try{await db.auth.signOut()}catch(_){}centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value='';closeHR()}
 function renderAnalytics(){
  const a=centralLeads,counts={};a.forEach(x=>{const s=x.source||x.data?.source||'غير محدد';counts[s]=(counts[s]||0)+1});
  const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);
