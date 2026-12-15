@@ -364,6 +364,56 @@ footer{color:#8b4b80!important}
 @media(prefers-reduced-motion:reduce){.zoz-promo-city{transition:none!important}}
 </style>
 
+<style id="zoz-neon-glass-dark-background">
+html,body{background:#170019!important}
+body{background:
+radial-gradient(ellipse at 5% 12%,rgba(255,36,207,.34),transparent 32%),
+radial-gradient(ellipse at 92% 20%,rgba(155,0,190,.32),transparent 34%),
+radial-gradient(ellipse at 65% 95%,rgba(255,0,170,.22),transparent 38%),
+linear-gradient(135deg,#130019 0%,#31002f 48%,#16001f 100%)!important;color:#fff!important}
+.zoz-page-layout{background:transparent!important}
+.zoz-promo{background:
+radial-gradient(ellipse at 50% 30%,rgba(255,68,222,.38),transparent 42%),
+radial-gradient(ellipse at 10% 90%,rgba(185,0,165,.42),transparent 42%),
+linear-gradient(155deg,rgba(71,0,76,.88),rgba(28,0,39,.96))!important;
+border:1px solid rgba(255,105,231,.62)!important;
+box-shadow:0 0 24px rgba(255,35,210,.25),0 18px 55px rgba(0,0,0,.36),inset 0 0 35px rgba(255,91,225,.12)!important}
+.zoz-promo:before{background:
+radial-gradient(circle at 12% 16%,#ff8ce9 0 3px,transparent 5px),
+radial-gradient(circle at 18% 22%,rgba(255,255,255,.8) 0 2px,transparent 4px),
+radial-gradient(ellipse at 0 80%,rgba(255,80,220,.3),transparent 35%),
+linear-gradient(135deg,transparent 0 45%,rgba(255,255,255,.09) 46%,transparent 54%)!important}
+#zozForm,.zoz-card{background:linear-gradient(145deg,rgba(83,19,91,.72),rgba(42,5,56,.82))!important;
+border:1px solid rgba(255,151,239,.58)!important;
+box-shadow:0 18px 48px rgba(0,0,0,.32),0 0 30px rgba(255,47,214,.16),inset 0 0 32px rgba(255,160,241,.09)!important;
+backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+#zozForm h2,#zozForm label{color:#fff!important}
+#zozForm p,#zozForm .text-gray-500,#zozForm .text-gray-600{color:#f0cce9!important}
+#zozForm section>div:first-child{border-color:rgba(255,174,239,.35)!important}
+#zozForm input:not([type=checkbox]):not([type=radio]),#zozForm select,#zozForm textarea{
+background:rgba(255,235,252,.12)!important;color:#fff!important;
+border:1px solid rgba(255,174,239,.48)!important;
+box-shadow:inset 0 1px 10px rgba(20,0,25,.22),0 0 12px rgba(255,55,214,.08)!important}
+#zozForm input::placeholder,#zozForm textarea::placeholder{color:#e7b8df!important;opacity:1}
+#zozForm select option{background:#3a073d!important;color:#fff!important}
+#zozForm .zoz-field-icon{background:linear-gradient(145deg,rgba(255,202,246,.22),rgba(203,34,179,.24))!important;color:#ffd4f6!important;border:1px solid rgba(255,158,236,.55)!important;box-shadow:0 0 16px rgba(255,52,210,.2)!important}
+#zozForm .source-card{background:rgba(255,255,255,.08)!important;border-color:rgba(255,161,235,.32)!important}
+#zozForm .source-card div,#zozForm .source-card .font-bold,#zozForm .source-card .text-gray-900{color:#fff!important}
+#zozForm .source-card.selected{background:rgba(231,35,194,.23)!important;border-color:#ff72e4!important;box-shadow:0 0 18px rgba(255,53,213,.24)!important}
+#zozForm .chip-btn{background:rgba(255,255,255,.1)!important;color:#ffe3f8!important;border-color:rgba(255,151,231,.5)!important}
+#zozForm #submitBtn{box-shadow:0 0 25px rgba(255,35,210,.4)!important}
+.zoz-clear-btn{min-height:54px;padding:12px 28px;border-radius:18px;border:1.5px solid #f36bda;background:rgba(255,255,255,.08);color:#ffe5fa;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s;cursor:pointer}
+.zoz-clear-btn:hover{background:rgba(255,63,211,.18);box-shadow:0 0 20px rgba(255,63,211,.25)}
+footer{color:#e9c1e2!important}
+#successView{color:#fff!important}
+#successView h2,#successView p{color:#fff!important}
+#successView #submittedSummary{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,160,235,.4)!important}
+#hrSettingsPanel{color:#fff!important}
+#hrSettingsPanel h2,#hrSettingsPanel h3,#hrSettingsPanel strong{color:#ffe0fa!important}
+#hrSettingsPanel .bg-white,#hrSettingsPanel .bg-\[\#FDF7FA\]{background:rgba(255,255,255,.1)!important;color:#fff!important}
+@media(max-width:700px){.zoz-clear-btn{width:100%}}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -655,12 +705,15 @@ footer{color:#8b4b80!important}
       </section>
 
       <!-- Submit Button -->
-      <div class="pt-2">
+      <div class="pt-2 grid grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(190px,0.8fr)] gap-3">
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;" />
         <button type="submit" id="submitBtn"
           class="w-full py-4 px-6 rounded-2xl zoz-header-gradient hover:opacity-95 text-white font-extrabold text-base sm:text-lg shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
           <span>إرسال طلب التقديم</span>
           <span>←</span>
+        </button>
+        <button type="button" id="clearFormBtn" onclick="clearApplicationForm()" class="zoz-clear-btn">
+          <span>مسح البيانات</span><span aria-hidden="true">↻</span>
         </button>
       </div>
     </form>
@@ -979,6 +1032,21 @@ footer{color:#8b4b80!important}
     if (typeof MutationObserver !== "undefined") {
       const strayMarkerObserver = new MutationObserver(removeStrayNewlineMarkers);
       strayMarkerObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function clearApplicationForm() {
+      const form = document.getElementById("zozForm");
+      if (!form) return;
+      form.reset();
+      document.getElementById("otherZoneWrapper").classList.add("hidden");
+      document.getElementById("otherZoneInput").required = false;
+      document.getElementById("groupDetailBox").classList.add("hidden");
+      document.getElementById("groupName").required = false;
+      document.querySelectorAll(".source-card").forEach(card => card.classList.remove("selected"));
+      document.getElementById("quickChipsList").innerHTML = "";
+      form.querySelectorAll(".zoz-field-wrap input, .zoz-field-wrap select, .zoz-field-wrap textarea").forEach(el => {
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
     }
 
     function resetFormView() {
