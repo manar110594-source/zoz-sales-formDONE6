@@ -482,6 +482,77 @@ body{min-width:0!important}
 
 </style>
 
+
+<style id="zoz-source-pills-v3">
+/* Source selector — concept 3: compact rounded pills */
+#zozForm #sourceCardsGrid{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:center!important;gap:11px!important;width:100%!important;
+  padding:8px 2px!important;
+}
+#zozForm #sourceCardsGrid>.source-card{
+  display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;
+  justify-content:center!important;gap:9px!important;width:auto!important;
+  min-width:0!important;min-height:48px!important;padding:10px 17px!important;
+  border:1.5px solid #dfc9df!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#fff 0%,#fcf7fc 100%)!important;
+  box-shadow:0 3px 10px rgba(59,16,47,.045)!important;
+  cursor:pointer!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+#zozForm #sourceCardsGrid>.source-card:hover{
+  border-color:#9b6790!important;background:#fbf2fa!important;
+  transform:translateY(-1px);
+}
+#zozForm #sourceCardsGrid>.source-card input[type=radio]{
+  appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;
+  place-content:center!important;flex:none!important;width:17px!important;height:17px!important;
+  min-height:17px!important;margin:0!important;padding:0!important;
+  border:1.6px solid #a7839f!important;border-radius:50%!important;background:#fff!important;
+  box-shadow:none!important;
+}
+#zozForm #sourceCardsGrid>.source-card input[type=radio]::before{
+  content:"";width:8px;height:8px;border-radius:50%;transform:scale(0);
+  transition:transform .12s ease;background:#fff;
+}
+#zozForm #sourceCardsGrid>.source-card input[type=radio]:checked{
+  border-color:#fff!important;background:#fff!important;
+}
+#zozForm #sourceCardsGrid>.source-card input[type=radio]:checked::before{transform:scale(1);background:#681956}
+#zozForm #sourceCardsGrid>.source-card>div{min-width:0;display:flex!important;flex-direction:column!important;gap:0!important}
+#zozForm #sourceCardsGrid>.source-card>div>div:first-child{
+  color:#4b2144!important;font-size:13px!important;font-weight:800!important;
+  line-height:1.55!important;white-space:normal!important;
+}
+#zozForm #sourceCardsGrid>.source-card>div>div:nth-child(2){
+  color:#92758e!important;font-size:10px!important;font-weight:500!important;
+  line-height:1.45!important;
+}
+#zozForm #sourceCardsGrid>.source-card.selected{
+  border-color:#64164f!important;
+  background:linear-gradient(110deg,#451039 0%,#76235f 100%)!important;
+  box-shadow:0 6px 16px rgba(86,20,73,.2)!important;
+  transform:translateY(-1px);
+}
+#zozForm #sourceCardsGrid>.source-card.selected>div>div:first-child,
+#zozForm #sourceCardsGrid>.source-card.selected>div>div:nth-child(2){color:#fff!important}
+#zozForm #sourceCardsGrid>.source-card:focus-within{
+  outline:3px solid rgba(139,52,116,.18)!important;outline-offset:2px!important;
+}
+@media(max-width:700px){
+ #zozForm #sourceCardsGrid{justify-content:center!important;gap:9px!important}
+ #zozForm #sourceCardsGrid>.source-card{min-height:47px!important;padding:9px 13px!important;max-width:100%!important}
+ #zozForm #sourceCardsGrid>.source-card>div>div:first-child{font-size:12px!important}
+ #zozForm #sourceCardsGrid>.source-card>div>div:nth-child(2){font-size:9px!important}
+}
+@media(max-width:380px){
+ #zozForm #sourceCardsGrid{gap:7px!important}
+ #zozForm #sourceCardsGrid>.source-card{padding:8px 10px!important;gap:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #zozForm #sourceCardsGrid>.source-card{transition:none!important;transform:none!important}
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="zoz-preview-note">نسخة معاينة للتصميم الجديد — لا يتم إرسال أو حفظ أي بيانات من هذه النسخة</div>
