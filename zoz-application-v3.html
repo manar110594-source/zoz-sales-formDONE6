@@ -1095,5 +1095,38 @@ footer{color:#e9c1e2!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
 })();
 </script>
+
+<style id="zoz-fix-source-detail-neon">
+/* Match only the white source-detail panel to the surrounding neon form */
+#groupDetailBox{
+  background:linear-gradient(135deg,rgba(75,9,79,.94),rgba(43,4,58,.96))!important;
+  background-color:#39083f!important;
+  border:1.5px solid rgba(255,112,225,.78)!important;
+  box-shadow:0 0 0 1px rgba(255,73,211,.12),0 0 24px rgba(255,38,205,.22),inset 0 0 26px rgba(255,126,232,.10)!important;
+  color:#fff!important;
+}
+#groupDetailBox label,#groupDetailBox span,#groupDetailBox .text-gray-500,#groupDetailBox .text-\[\#7A2468\]{
+  color:#ffe0f8!important;
+}
+#groupDetailBox input#groupName{
+  background:rgba(255,231,250,.10)!important;
+  background-color:rgba(255,231,250,.10)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,157,235,.65)!important;
+  box-shadow:inset 0 1px 10px rgba(12,0,22,.24),0 0 13px rgba(255,50,211,.12)!important;
+}
+#groupDetailBox input#groupName::placeholder{color:#e9c0e4!important;opacity:1!important}
+#groupDetailBox .chip-btn,#groupDetailBox button{
+  background:rgba(255,255,255,.09)!important;
+  color:#ffe4fa!important;
+  border:1px solid rgba(255,145,230,.58)!important;
+  box-shadow:0 0 10px rgba(255,48,207,.10)!important;
+}
+#groupDetailBox .chip-btn:hover,#groupDetailBox button:hover{
+  background:rgba(225,20,174,.28)!important;
+  border-color:#ff8ce9!important;
+  color:#fff!important;
+}
+</style>
 </body>
 </html>
