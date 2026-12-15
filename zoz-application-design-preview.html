@@ -359,10 +359,10 @@ html,body{width:100%;max-width:100%;overflow-x:clip!important}
 body{min-width:0!important}
 .zoz-header-gradient{width:100%;min-width:0}
 .zoz-hero-inner,.zoz-brand,.zoz-brand-copy,.zoz-location-bar,.zoz-page-layout,main,#zozForm{min-width:0;max-width:100%}
-.zoz-wordmark{width:112px;height:76px;flex:0 0 112px;display:flex;flex-direction:column;justify-content:center;gap:0;border:0;border-radius:0;background:transparent;box-shadow:none;position:relative;color:#fff}
+
 .zoz-wordmark:after{content:"";position:absolute;width:92px;height:24px;left:9px;bottom:4px;border-bottom:3px solid #f2c5e8;border-radius:0 0 70% 55%;transform:rotate(-7deg)}
-.zoz-wordmark span{font-family:Arial,sans-serif!important;font-size:39px;font-weight:900;letter-spacing:-3px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.2)}
-.zoz-wordmark i{font-family:Arial,sans-serif!important;font-size:7px;font-style:normal;font-weight:800;letter-spacing:1.1px;white-space:nowrap}
+
+
 .zoz-brand-copy h1{overflow-wrap:anywhere}
 .zoz-page-layout{display:grid;grid-template-columns:minmax(230px, .78fr) minmax(0,1.55fr);gap:22px;padding:24px clamp(10px,2.5vw,32px) 38px}
 .zoz-page-layout>main{width:100%;max-width:none;margin:0;padding:0}
@@ -376,7 +376,7 @@ body{min-width:0!important}
  .zoz-hero-inner{gap:14px}
  .zoz-brand{gap:10px}
  .zoz-brand-mark{width:94px;height:68px;flex-basis:94px}
- .zoz-wordmark span{font-size:34px}
+ 
  .zoz-brand-copy h1{font-size:25px}
  .zoz-brand-copy p{font-size:12px}
  .zoz-location-bar{max-width:48%;padding:10px;gap:8px}
@@ -389,8 +389,8 @@ body{min-width:0!important}
  .zoz-hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:12px}
  .zoz-brand{justify-content:center;text-align:center;gap:8px}
  .zoz-brand-mark{width:84px;height:62px;flex-basis:84px}
- .zoz-wordmark span{font-size:31px}
- .zoz-wordmark i{font-size:6px;letter-spacing:.7px}
+ 
+ 
  .zoz-brand-copy h1{font-size:23px;line-height:1.4}
  .zoz-brand-copy p{font-size:11px;line-height:1.7}
  .zoz-location-bar{width:100%;max-width:none;justify-content:center;padding:10px 9px}
@@ -411,7 +411,7 @@ body{min-width:0!important}
 }
 @media(max-width:360px){
  .zoz-brand-mark{width:72px;flex-basis:72px}
- .zoz-wordmark span{font-size:27px}
+ 
  .zoz-brand-copy h1{font-size:20px}
  .zoz-brand-copy p{font-size:10px}
  .zoz-hr-contact{white-space:normal}
@@ -426,10 +426,12 @@ body{min-width:0!important}
   <!-- ZOZ branded recruitment header -->
   <header class="zoz-header-gradient zoz-hero text-white">
     <div class="zoz-hero-inner">
-      <div class="zoz-brand" aria-label="هوية شركة ZOZ">
-        <div class="zoz-brand-mark zoz-wordmark" aria-label="ZOZ">
-          <span>ZOZ</span>
-          <i>MORE THAN A BRAND</i>
+      <div class="zoz-brand">
+        <div class="zoz-brand-mark" aria-label="شعار شركة ZOZ">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZOZ">
+            <path d="M60 7 78 15 98 13 104 34 116 51 105 70 103 94 81 99 60 113 39 99 17 94 15 70 4 51 16 34 22 13 42 15 60 7Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M37 31H83V48L55 78H84V91H35V75L64 45H37V31Z" fill="currentColor"/>
+          </svg>
         </div>
         <div class="zoz-brand-copy">
           <h1>شركة ZOZ</h1>
