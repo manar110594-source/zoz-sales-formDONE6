@@ -417,6 +417,69 @@ body{min-width:0!important}
  .zoz-hr-contact{white-space:normal}
  #zozForm{padding:12px 9px!important}
 }
+
+/* Refined source selector + calmer brand mark */
+#sourceCardsGrid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+#zozForm #sourceCardsGrid .source-card{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  min-width:0!important;
+  min-height:76px!important;
+  padding:14px 13px!important;
+  border:1px solid #e5d5e4!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#fff 0%,#fcf8fc 100%)!important;
+  box-shadow:0 3px 10px rgba(59,23,55,.035)!important;
+  cursor:pointer!important;
+}
+#zozForm #sourceCardsGrid .source-card:has(input:checked),
+#zozForm #sourceCardsGrid .source-card.selected{
+  border:1.7px solid #7b2b70!important;
+  background:linear-gradient(145deg,#fbf3fa 0%,#f5eaf4 100%)!important;
+  box-shadow:0 5px 14px rgba(91,23,79,.09)!important;
+}
+#zozForm #sourceCardsGrid .source-card input[type=radio]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  flex:0 0 19px!important;
+  width:19px!important;height:19px!important;min-height:19px!important;
+  margin:0!important;padding:0!important;
+  border:1.6px solid #b99ab5!important;border-radius:50%!important;
+  background:#fff!important;box-shadow:none!important;
+}
+#zozForm #sourceCardsGrid .source-card input[type=radio]:checked{
+  border:6px solid #702365!important;background:#fff!important;
+}
+#zozForm #sourceCardsGrid .source-card>div{min-width:0!important;line-height:1.45!important}
+#zozForm #sourceCardsGrid .source-card>div>div:first-child{
+  color:#43203e!important;font-size:13px!important;font-weight:800!important;
+}
+#zozForm #sourceCardsGrid .source-card>div>div:last-child{
+  margin-top:3px!important;color:#887487!important;font-size:10.5px!important;font-weight:500!important;
+}
+.zoz-brand-mark{
+  box-shadow:0 0 6px rgba(255,74,217,.16),inset 0 0 5px rgba(255,255,255,.05)!important;
+  border-color:rgba(255,255,255,.38)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,30,190,.045))!important;
+}
+.zoz-brand-mark svg{filter:drop-shadow(0 0 1px rgba(255,155,234,.25))!important}
+@media(max-width:700px){
+  #sourceCardsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #zozForm #sourceCardsGrid .source-card{min-height:74px!important;padding:11px 9px!important;gap:8px!important;border-radius:13px!important}
+  #zozForm #sourceCardsGrid .source-card>div>div:first-child{font-size:11.5px!important}
+  #zozForm #sourceCardsGrid .source-card>div>div:last-child{font-size:9.5px!important}
+}
+@media(max-width:360px){
+  #sourceCardsGrid{grid-template-columns:1fr!important}
+  #zozForm #sourceCardsGrid .source-card{min-height:62px!important}
+}
+
 </style>
 
 </head>
