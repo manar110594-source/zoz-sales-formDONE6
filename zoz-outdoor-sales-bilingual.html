@@ -244,4 +244,98 @@ html[dir="ltr"] .sectionhead{text-align:left}html[dir="ltr"] label{text-align:le
  observer.observe(document.body,{subtree:true,childList:true});
  apply();
 })();
-</script></body></html>
+</script>
+<script>
+/* ZOZ English-only display layer. Stored application values are not modified. */
+(()=> {
+ const dict = {
+ "شركة ZOZ":"ZOZ Company","استمارة التقديم لوظيفة مندوب مبيعات ميداني":"Application Form — Outdoor Sales Representative",
+ "استمارة التقديم":"Job Application Form","⌖ المناطق المستهدفة:":"⌖ Target Areas:",
+ "مدينة نصر • مصر الجديدة • المعادي • أكتوبر • المهندسين • العجوزة • الدقي • الزمالك • وسط البلد":"Nasr City • Heliopolis • Maadi • 6th of October • Mohandessin • Agouza • Dokki • Zamalek • Downtown",
+ "كن جزءًا من":"Be Part of","فريقنا المتميز":"Our Outstanding Team","معًا نحقق المزيد ...":"Together, We Achieve More...",
+ "تطور وتطور مهني":"Career Growth & Development","بيئة عمل محفزة":"A Motivating Work Environment","فريق عمل احترافي":"A Professional Team",
+ "مندوب توصيل ZOZ على دراجة نارية":"ZOZ Motorcycle Delivery Representative","البيانات الشخصية والمؤهل الدراسي":"Personal Information & Education",
+ "يرجى إدخال بياناتكم الشخصية وتفاصيل المؤهل الدراسي بدقة":"Please enter your personal and education details accurately",
+ "الاسم بالكامل":"Full Name","رقم الهاتف المحمول (يفضل واتساب)":"Mobile Number (WhatsApp preferred)","السن":"Age","المؤهل الدراسي":"Education Level",
+ "-- اختر المؤهل الدراسي --":"-- Select education level --","ثانوية عامة":"High School","دبلوم":"Diploma","معهد متوسط":"Intermediate Institute",
+ "بكالوريوس":"Bachelor's Degree","ليسانس":"Bachelor of Laws / Arts","طالب جامعي":"University Student","دراسات عليا":"Postgraduate","أخرى":"Other",
+ "تفاصيل المؤهل الدراسي (الكلية / المعهد / التخصص / الفرقة الدراسية)":"Education Details (College / Institute / Major / Year)",
+ "نطاق العمل الجغرافي والخبرة المهنية":"Preferred Work Area & Experience",
+ "يرجى تحديد المنطقة المطلوبة للعمل ومستوى الخبرة وأنسب موعد للمقابلة":"Select your preferred work area, experience level and interview time",
+ "المنطقة المطلوبة للعمل":"Preferred Work Area","-- اختر المنطقة المستهدفة --":"-- Select a work area --",
+ "مدينة نصر":"Nasr City","مصر الجديدة":"Heliopolis","المعادي":"Maadi","أكتوبر":"6th of October","المهندسين":"Mohandessin",
+ "العجوزة":"Agouza","الدقي":"Dokki","الزمالك":"Zamalek","وسط البلد":"Downtown","منطقة أخرى":"Other Area",
+ "مستوى الخبرة":"Experience Level","-- اختر مستوى الخبرة --":"-- Select experience level --","بدون خبرة / حديث التخرج":"No experience / Fresh graduate",
+ "أقل من سنة":"Less than 1 year","من سنة إلى 3 سنوات":"1–3 years","من 3 إلى 5 سنوات":"3–5 years","أكثر من 5 سنوات":"More than 5 years",
+ "اكتب المنطقة الأخرى":"Enter Other Area","العنوان التفصيلي / محل الإقامة":"Full Address / Residence",
+ "أنسب موعد لإجراء المقابلة الشخصية (الإنترفيو)":"Preferred Interview Time","اختر الموعد":"Select a time",
+ "في أي وقت بين 12 ظهراً و 4 عصراً":"Any time between 12 PM and 4 PM","12:00 ظهراً":"12:00 PM","1:00 ظهراً":"1:00 PM",
+ "2:00 ظهراً":"2:00 PM","3:00 عصراً":"3:00 PM","4:00 عصراً":"4:00 PM",
+ "الخبرات السابقة في مجال المبيعات (Outdoor / Indoor / Telesales)":"Previous Sales Experience (Outdoor / Indoor / Telesales)",
+ "يرجى ذكر الشركات التي عملتم بها ومدة الخبرة باختصار، أو كتابة (حديث التخرج / بدون خبرة سابقة)...":"Briefly mention previous employers and experience, or write (Fresh graduate / No previous experience)...",
+ "مصدر التعرف على الوظيفة":"How Did You Hear About This Job?",
+ "يرجى اختيار المنصة وتحديد اسم المجموعة أو القناة التي تم الاطلاع على الإعلان من خلالها":"Select the platform and specify the group or channel where you saw the job post",
+ "مصدر الإعلان":"Job Source","اختر المصدر":"Select a source","فيسبوك (Facebook)":"Facebook","واتساب (WhatsApp)":"WhatsApp",
+ "تليجرام (Telegram)":"Telegram","لينكدإن (LinkedIn)":"LinkedIn","ترشيح من صديق / موظف":"Friend / Employee Referral",
+ "مصدر آخر":"Other Source","اسم الجروب / القناة / جهة الترشيح":"Group / Channel / Referrer",
+ "اختاري مصدر الإعلان أولاً":"Choose a source first","-- اختاري الجروب أو القناة --":"-- Select a group or channel --",
+ "اسم غير موجود بالقائمة / أخرى":"Not listed / Other","اكتبي اسم الجروب أو القناة أو المصدر":"Enter group, channel or source name",
+ "اكتبي الاسم بالتحديد":"Enter the exact name","مثال: أحمد محمد محمود":"e.g. Ahmed Mohamed Mahmoud",
+ "مثال: 25":"e.g. 25","مثال: شارع عباس العقاد - مدينة نصر":"e.g. Abbas El Akkad St., Nasr City",
+ "إرسال طلب التقديم　➜":"Submit Application　➜","مسح البيانات　↻":"Clear Form　↻","دخول HR":"HR Login",
+ "لوحة إدارة الموارد البشرية — ZOZ":"ZOZ HR Dashboard","تسجيل الخروج":"Sign Out",
+ "دخول إدارة الموارد البشرية — كلمة المرور فقط.":"HR access — password only.","كلمة مرور HR":"HR Password","دخول آمن":"Secure Login",
+ "إجمالي الطلبات المركزية":"Total Applications","أكثر مصدر جذبًا":"Top Application Source","مجموعات / قنوات مسجلة":"Registered Groups / Channels",
+ "تحليل مصادر التقديم":"Application Source Analysis",
+ "ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.":"Note: Data is read from the ZOZ central database after HR authentication. Passwords and application records are not stored in this browser.",
+ "إعدادات الربط الخارجي":"External Integration Settings",
+ "ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.":"Enter your published Google Apps Script Web App URL or your app webhook. After saving, each new application will also be sent to that URL.",
+ "رابط Google Apps Script / Webhook":"Google Apps Script / Webhook URL","حفظ رابط الربط":"Save Integration URL","نسخ رابط الفورم":"Copy Form Link",
+ "صيغة البيانات المرسلة JSON وتشمل الاسم والهاتف والعمر والمؤهل والمنطقة والخبرة وموعد المقابلة ومصدر الإعلان واسم المجموعة وتاريخ التقديم. في Google Apps Script استقبليها داخل doPost(e) من e.postData.contents.":"The JSON payload includes name, phone, age, education, area, experience, interview time, source, group and submission date. In Google Apps Script, receive it in doPost(e) from e.postData.contents.",
+ "بيانات المتصفح":"Browser Data","تنزيل CSV":"Download CSV","مسح الإحصائيات المحلية":"Clear Local Statistics",
+ "جارٍ إرسال الطلب...":"Submitting application...","جارٍ تسجيل بيانات التقديم...":"Saving your application...",
+ "تعذر تأكيد تسجيل الطلب. برجاء المحاولة مرة أخرى.":"Could not confirm your application. Please try again.",
+ "تم استلام طلب التقديم وتسجيله بنجاح. سيتم فتح واتساب برسالة تأكيد جاهزة.":"Your application was received successfully. WhatsApp will open with a confirmation message.",
+ "تم تسجيل الطلب في نظام ZOZ وإرسال نسخة إلى رابط الربط المحفوظ.":"Application saved in ZOZ and sent to the saved integration URL.",
+ "تم تسجيل الطلب في نظام ZOZ، وتعذر تأكيد إرسال نسخة رابط الربط الخارجي.":"Application saved in ZOZ, but the external integration could not be confirmed.",
+ "حدث خطأ أثناء الإرسال. حاول مرة أخرى.":"An error occurred while submitting. Please try again.",
+ "اكتبي كلمة مرور HR.":"Enter the HR password.","جارٍ التحقق...":"Verifying...","كلمة المرور غير صحيحة.":"Incorrect password.",
+ "محاولات كثيرة. انتظري 10 دقائق ثم حاولي مرة أخرى.":"Too many attempts. Wait 10 minutes and try again.",
+ "تعذر التحقق من الدخول أو تحميل الطلبات.":"Could not authenticate or load applications.","تعذر الدخول.":"Login failed.",
+ "لا توجد طلبات في قاعدة البيانات حتى الآن.":"No applications in the database yet.",
+ "الرابط يجب أن يبدأ بـ https://":"The URL must start with https://","تم حفظ رابط الربط على هذا المتصفح":"Integration URL saved in this browser",
+ "تم مسح رابط الربط":"Integration URL cleared","تم نسخ رابط الفورم":"Form link copied",
+ "لا توجد طلبات متاحة للتنزيل":"No applications available to download",
+ "لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.":"There are no local statistics to clear; data is stored centrally in ZOZ.",
+ "غير محدد":"Not specified","أخرى":"Other","شركة":"Company","إدارة الموارد البشرية":"Human Resources"
+ };
+ const seen=new WeakMap(), attrSeen=new WeakMap();
+ function translateNode(n){
+  if(n.nodeType===Node.TEXT_NODE){
+   const p=n.parentElement;if(!p||p.closest('script,style'))return;
+   if(!seen.has(n))seen.set(n,n.nodeValue);
+   const original=seen.get(n), key=original.trim();
+   if(dict[key]) n.nodeValue=original.replace(key,dict[key]);
+   return;
+  }
+  if(n.nodeType!==Node.ELEMENT_NODE||n.matches('script,style'))return;
+  ['placeholder','aria-label','title','alt'].forEach(a=>{
+   if(!n.hasAttribute(a))return;
+   let m=attrSeen.get(n)||{};
+   if(!(a in m)){m[a]=n.getAttribute(a);attrSeen.set(n,m)}
+   if(dict[m[a]])n.setAttribute(a,dict[m[a]]);
+  });
+  n.childNodes.forEach(translateNode);
+ }
+ function apply(){
+  document.documentElement.lang='en';document.documentElement.dir='ltr';
+  document.body.lang='en';document.body.dir='ltr';
+  document.title='ZOZ | Job Application — Outdoor Sales';
+  translateNode(document.body);
+  const toggle=document.getElementById('zozLangToggle');if(toggle)toggle.remove();
+ }
+ apply();
+ new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(translateNode))).observe(document.body,{subtree:true,childList:true});
+})();
+</script>
+</body></html>
