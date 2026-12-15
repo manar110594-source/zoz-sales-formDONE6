@@ -513,25 +513,63 @@ footer button{color:#e6c8e0!important}
   <div class="zoz-page-layout">
     <aside class="zoz-promo" aria-label="انضم إلى فريق ZOZ">
       <div class="zoz-promo-city" aria-hidden="true">
-        <svg viewBox="0 0 520 390" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 520 390" role="img" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="cityGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb8f1"/><stop offset=".45" stop-color="#6c1b86"/><stop offset="1" stop-color="#210b48"/></linearGradient>
-            <pattern id="cityWindows" width="23" height="28" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="10" height="13" rx="1" fill="#ffd7f7" opacity=".72"/></pattern>
+            <linearGradient id="bikeSky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d95ac8"/><stop offset=".48" stop-color="#70206f"/><stop offset="1" stop-color="#21082f"/></linearGradient>
+            <linearGradient id="bikeBody" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ffb5ef"/><stop offset=".42" stop-color="#bd36ad"/><stop offset="1" stop-color="#4b0d55"/></linearGradient>
+            <linearGradient id="bikeBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e85bd0"/><stop offset="1" stop-color="#590b63"/></linearGradient>
+            <radialGradient id="bikeGlow"><stop stop-color="#f6a2e8" stop-opacity=".7"/><stop offset="1" stop-color="#f6a2e8" stop-opacity="0"/></radialGradient>
+            <filter id="bikeShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
           </defs>
-          <path d="M0 390V210L38 182 78 208V390Z" fill="#40105e" stroke="#ffb6ef" stroke-opacity=".65" stroke-width="3"/>
-          <path d="M15 218 38 197 65 218V390H15Z" fill="url(#cityWindows)"/>
-          <path d="M72 390V118L106 91 145 118V390Z" fill="url(#cityGlass)" stroke="#ffd0f5" stroke-opacity=".8" stroke-width="3"/>
-          <path d="M81 132H137V390H81Z" fill="url(#cityWindows)"/>
-          <path d="M142 390V42L190 12 239 42V390Z" fill="url(#cityGlass)" stroke="#ffe0fa" stroke-width="4"/>
-          <path d="M154 58H226V390H154Z" fill="url(#cityWindows)"/>
-          <path d="M239 390V158L277 127 316 158V390Z" fill="#4b176f" stroke="#ffb8ed" stroke-opacity=".8" stroke-width="3"/>
-          <path d="M250 171H305V390H250Z" fill="url(#cityWindows)"/>
-          <path d="M313 390V93L354 64 396 93V390Z" fill="url(#cityGlass)" stroke="#ffd0f5" stroke-opacity=".75" stroke-width="3"/>
-          <path d="M324 108H385V390H324Z" fill="url(#cityWindows)"/>
-          <path d="M393 390V203L430 174 468 203V390Z" fill="#351052" stroke="#ffb8ed" stroke-opacity=".7" stroke-width="3"/>
-          <path d="M404 215H457V390H404Z" fill="url(#cityWindows)"/>
-          <path d="M0 290Q115 250 210 295T520 268" fill="none" stroke="#ff8ee9" stroke-width="5" opacity=".55"/>
-          <path d="M0 305Q115 265 210 310T520 283" fill="none" stroke="#fff" stroke-width="1.5" opacity=".55"/>
+          <rect width="520" height="390" fill="url(#bikeSky)" opacity=".45"/>
+          <circle cx="275" cy="150" r="175" fill="url(#bikeGlow)"/>
+          <path d="M18 306Q115 282 205 304T502 292" fill="none" stroke="#f6a0e8" stroke-width="2" opacity=".45"/>
+          <path d="M45 327Q170 303 278 322T500 312" fill="none" stroke="#fff" stroke-width="1.5" opacity=".28"/>
+          <path d="M70 282Q150 245 232 265T445 230" fill="none" stroke="#ffb8ef" stroke-width="2.5" stroke-dasharray="5 10" opacity=".7"/>
+          <circle cx="82" cy="279" r="7" fill="#fff"/><circle cx="82" cy="279" r="13" fill="none" stroke="#ffb8ef" stroke-width="2"/>
+          <circle cx="445" cy="230" r="7" fill="#fff"/><circle cx="445" cy="230" r="13" fill="none" stroke="#ffb8ef" stroke-width="2"/>
+          <ellipse cx="265" cy="344" rx="190" ry="17" fill="#16051f" opacity=".48" filter="url(#bikeShadow)"/>
+          <!-- Delivery scooter -->
+          <circle cx="145" cy="310" r="49" fill="#180722" stroke="#f7c5f1" stroke-width="5"/>
+          <circle cx="145" cy="310" r="29" fill="#6c2b79" stroke="#d98bd1" stroke-width="4"/>
+          <circle cx="145" cy="310" r="8" fill="#f6c7ef"/>
+          <circle cx="365" cy="310" r="49" fill="#180722" stroke="#f7c5f1" stroke-width="5"/>
+          <circle cx="365" cy="310" r="29" fill="#6c2b79" stroke="#d98bd1" stroke-width="4"/>
+          <circle cx="365" cy="310" r="8" fill="#f6c7ef"/>
+          <path d="M145 310L204 250L275 264L318 310L236 310L205 275L177 310Z" fill="none" stroke="#e7a2df" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M195 266Q213 242 251 244L307 254Q332 260 346 285L322 303L250 302L219 285Z" fill="url(#bikeBody)" stroke="#ffd0f5" stroke-width="4"/>
+          <path d="M275 264Q292 240 320 245L345 259L365 292L338 299L316 278L289 280Z" fill="#6b1b75" stroke="#f4b2e9" stroke-width="4"/>
+          <path d="M335 256L371 246L385 257L373 270L349 270" fill="none" stroke="#ffd5f7" stroke-width="6" stroke-linecap="round"/>
+          <path d="M379 245L393 235L404 238" fill="none" stroke="#ffd5f7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M205 253L183 232L169 236" fill="none" stroke="#f8c7f1" stroke-width="7" stroke-linecap="round"/>
+          <path d="M182 235L169 225" stroke="#f8c7f1" stroke-width="6" stroke-linecap="round"/>
+          <path d="M342 281L372 280L388 291" fill="none" stroke="#ffb4ed" stroke-width="5" stroke-linecap="round"/>
+          <path d="M242 305L226 330L205 330" fill="none" stroke="#dba0d6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M296 303L310 330L337 330" fill="none" stroke="#dba0d6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M385 282L405 282L411 292L391 297Z" fill="#fff0a8" stroke="#fff" stroke-width="2"/>
+          <!-- Courier torso and arm -->
+          <path d="M224 176Q242 151 273 160L309 188L292 245L247 253L211 222Z" fill="#32103f" stroke="#f3b2e9" stroke-width="4"/>
+          <path d="M251 180L289 195L326 244L312 254L278 222L251 211" fill="none" stroke="#e9a0dc" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M309 250L337 258" stroke="#f5c7ed" stroke-width="10" stroke-linecap="round"/>
+          <!-- Branded delivery backpack -->
+          <path d="M163 157Q165 140 184 137L238 145Q252 149 252 166L244 238Q242 251 227 251L170 243Q156 240 158 224Z" fill="url(#bikeBox)" stroke="#ffd0f5" stroke-width="5"/>
+          <path d="M177 153L230 160L224 226L169 220Z" fill="none" stroke="#f5b4e9" stroke-width="3" opacity=".8"/>
+          <path d="M186 178L214 178L214 203L186 203Z" fill="#fff" opacity=".95"/>
+          <text x="200" y="198" font-family="Arial,sans-serif" font-size="17" font-weight="900" text-anchor="middle" fill="#690b62">ZOZ</text>
+          <path d="M173 146L169 128Q167 119 178 117L224 124Q237 126 236 140" fill="none" stroke="#f7b8ec" stroke-width="6"/>
+          <!-- Rider helmet and face -->
+          <path d="M235 143Q229 111 252 91Q274 73 299 89Q320 102 313 129L299 153L266 163Z" fill="#240b35" stroke="#f7c5ef" stroke-width="5"/>
+          <path d="M246 122Q252 91 281 91Q302 91 309 113L294 126L261 132Z" fill="#c43bb0" stroke="#ffd5f7" stroke-width="3"/>
+          <path d="M294 126L316 137L305 149L281 144" fill="#f1b0e6" stroke="#fff" stroke-width="3"/>
+          <path d="M266 134L291 138" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M248 161L228 183" stroke="#f2b6e8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M227 183L208 204" stroke="#f2b6e8" stroke-width="10" stroke-linecap="round"/>
+          <path d="M204 204L190 211" stroke="#f5c7ed" stroke-width="9" stroke-linecap="round"/>
+          <path d="M245 247L226 278" stroke="#210a31" stroke-width="18" stroke-linecap="round"/>
+          <path d="M286 245L305 278" stroke="#210a31" stroke-width="18" stroke-linecap="round"/>
+          <path d="M218 279L190 292" stroke="#f0b5e7" stroke-width="10" stroke-linecap="round"/>
+          <path d="M305 279L333 292" stroke="#f0b5e7" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0 365H520" stroke="#f8c6f0" stroke-width="2" opacity=".3"/>
         </svg>
       </div>
       <div class="zoz-promo-copy">
@@ -1188,5 +1226,25 @@ footer button{color:#e6c8e0!important}
   color:#fff!important;
 }
 </style>
+
+<style id="zoz-final-motorcycle-and-hr-tune">
+/* Replace the decorative building artwork with a ZOZ delivery rider illustration */
+.zoz-promo{background:linear-gradient(145deg,#3c0a43 0%,#68145f 48%,#26082f 100%)!important}
+.zoz-promo:after{content:""!important;display:none!important}
+.zoz-promo:before{inset:0!important;clip-path:none!important;background:radial-gradient(ellipse at 54% 34%,rgba(239,104,211,.24),transparent 48%),linear-gradient(180deg,rgba(36,4,42,.05),rgba(24,3,30,.55))!important}
+.zoz-promo-city{position:absolute!important;inset:0!important;z-index:0!important;opacity:1!important;pointer-events:none!important}
+.zoz-promo-city svg{display:block;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+.zoz-promo-copy{position:relative!important;z-index:2!important}
+.zoz-hr-contact{font-size:14px!important;gap:3px!important}
+.zoz-hr-contact small{font-size:12px!important;font-weight:700!important}
+.zoz-hr-contact b{font-size:17px!important;font-weight:900!important;letter-spacing:.35px!important;line-height:1.5!important}
+@media(max-width:700px){
+ .zoz-promo{min-height:300px!important;overflow:hidden!important}
+ .zoz-promo-city svg{object-fit:cover!important;object-position:center 45%!important}
+ .zoz-hr-contact{font-size:12px!important}
+ .zoz-hr-contact b{font-size:16px!important}
+}
+</style>
+
 </body>
 </html>
