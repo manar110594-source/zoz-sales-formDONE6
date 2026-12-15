@@ -1277,5 +1277,53 @@ body{background:
     .zoz-promo-city.zoz-courier-art{height:68%!important}
   }
 </style>
+
+<style id="zoz-source-pills-approved">
+/* Approved source selector: compact rounded pills; keep original radio values and handlers */
+#sourceCardsGrid{
+  display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;
+  gap:10px!important;grid-template-columns:none!important;
+}
+#sourceCardsGrid .source-card{
+  position:relative!important;display:flex!important;flex:1 1 155px!important;
+  min-width:135px!important;min-height:54px!important;max-width:100%!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;
+  padding:10px 15px!important;border:1px solid rgba(194,130,180,.55)!important;
+  border-radius:999px!important;background:rgba(255,255,255,.94)!important;
+  color:#4b153f!important;box-shadow:0 3px 10px rgba(67,12,58,.07)!important;
+  text-align:center!important;cursor:pointer!important;transition:all .18s ease!important;
+}
+#sourceCardsGrid .source-card input[type="radio"]{
+  position:absolute!important;width:1px!important;height:1px!important;
+  opacity:0!important;pointer-events:none!important;margin:0!important;
+}
+#sourceCardsGrid .source-card>div{min-width:0!important}
+#sourceCardsGrid .source-card>div>div:first-child{
+  color:#4b153f!important;font-size:13px!important;font-weight:800!important;line-height:1.5!important;
+}
+#sourceCardsGrid .source-card>div>div:nth-child(2){display:none!important}
+#sourceCardsGrid .source-card.selected,
+#sourceCardsGrid .source-card:has(input:checked){
+  border-color:#8b3474!important;background:linear-gradient(135deg,#f8e7f3,#fff)!important;
+  color:#561449!important;box-shadow:0 4px 13px rgba(86,20,73,.14),inset 0 0 0 1px rgba(139,52,116,.12)!important;
+  transform:translateY(-1px)!important;
+}
+#sourceCardsGrid .source-card:focus-within{outline:3px solid rgba(163,75,140,.2)!important;outline-offset:2px!important}
+.zoz-brand-mark{
+  box-shadow:0 2px 8px rgba(20,0,20,.16)!important;
+  border-color:rgba(255,255,255,.35)!important;
+}
+.zoz-brand-mark svg{filter:none!important}
+.zoz-hero:before{
+  background:radial-gradient(ellipse at 4% 10%,rgba(255,91,222,.16),transparent 25%),
+  radial-gradient(ellipse at 100% 80%,rgba(255,39,192,.13),transparent 32%)!important;
+}
+@media(max-width:700px){
+  #sourceCardsGrid{gap:8px!important}
+  #sourceCardsGrid .source-card{flex:1 1 calc(50% - 8px)!important;min-width:0!important;min-height:50px!important;padding:9px 10px!important}
+  #sourceCardsGrid .source-card>div>div:first-child{font-size:12px!important}
+}
+</style>
+
 </body>
 </html>
