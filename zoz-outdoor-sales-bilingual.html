@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOZ | استمارة التقديم - Outdoor Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#19051f;--plum:#3d0b43;--purple:#641078;--pink:#e72ae8;--lilac:#e9a5f1;--white:#fff;--muted:#ead9ee;--glass:rgba(255,255,255,.105);--line:rgba(239,151,248,.58)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:Cairo,Arial,sans-serif;background:radial-gradient(ellipse at 84% 12%,#6a167d 0,transparent 32%),radial-gradient(ellipse at 8% 78%,#501064 0,transparent 34%),linear-gradient(125deg,#18051f 0%,#2b0738 48%,#16021d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:url("https://raw.githubusercontent.com/manar110594-source/zoz-sales-formDONE6/main/zoz-courier.webp") center 38%/cover no-repeat;opacity:1;filter:contrast(1.32) saturate(1.12) brightness(1.12);z-index:0}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 10%,rgba(12,0,18,.015) 100%);z-index:0}
+.shell{max-width:1680px;margin:auto;padding:18px 26px 26px;position:relative;z-index:1}
+.top{display:grid;grid-template-columns:290px minmax(280px,1fr) minmax(300px,440px);align-items:center;gap:24px;padding:5px 8px 18px;border-bottom:1px solid #dc54e76e}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:124px;height:124px;object-fit:contain;padding:4px;border-radius:21px;background:#fff;border:2px solid #f2b4fa;box-shadow:0 0 0 5px #6d167a99,0 10px 30px #08000ecc,0 0 30px #e64df2ee;filter:brightness(1.08) contrast(1.12) drop-shadow(0 0 10px #dc40f2cc)}.brand a{display:block;color:#fff;font-size:12px;text-decoration:none;margin-top:5px;text-align:center;width:104px;text-shadow:0 2px 6px #16001e}.brand a:hover{text-decoration:underline}
+.company{text-align:center;border-inline:1px solid #db4be76b;padding:0 18px}.company strong{font-size:26px;font-weight:900}.company p{margin:2px 0 0;color:#f4e1f6;font-size:15px}
+.areas{border:1px solid #d94ae9a6;border-radius:50px;padding:13px 20px;background:linear-gradient(145deg,#8c2c9b66,#290735bb);box-shadow:inset 0 2px 12px #fff2,0 9px 24px #0c0012a8;text-align:center}.areas b{display:block;color:#ffb7ff}.areas span{font-size:13px;color:#f5e6f8}
+.layout{display:grid;grid-template-columns:minmax(330px,.76fr) minmax(650px,1.7fr);gap:30px;align-items:stretch;margin-top:26px}
+.visual{min-height:780px;position:relative;overflow:hidden;border-radius:30px;padding:30px 25px;background:linear-gradient(150deg,rgba(33,5,41,.42),rgba(22,0,29,.22));isolation:isolate;backdrop-filter:blur(2px)}
+.visual:before{content:"";position:absolute;width:440px;height:440px;left:-170px;top:160px;border-radius:50%;background:#d42ce42b;filter:blur(60px);z-index:-1}
+.visual:after{content:"";position:absolute;inset:0;border:1px solid #df76ed45;border-radius:30px;pointer-events:none}
+.visual h1{font-size:clamp(34px,3.4vw,54px);line-height:1.45;margin:4px 0 4px;text-shadow:0 4px 18px #09000e}.visual h1 em{font-style:normal;display:block;color:#ef42f2;font-weight:900}.visual .motto{font-size:21px;color:#f8e7fa;margin:0}.dash{width:120px;height:2px;background:linear-gradient(90deg,transparent,#f04bfa,transparent);margin:20px auto}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:18px auto 0}.perk{text-align:center;font-size:12px;line-height:1.7;color:#f6e6f8;padding:5px;border-left:1px solid #ef9afa44}.perk:last-child{border:0}.perk b{display:block;font-size:27px;color:#f36bfa;text-shadow:0 0 14px #e34bf5}
+.courier-wrap{display:none;position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:min(94%,490px);height:475px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}.courier-wrap:before{content:"";position:absolute;bottom:20px;width:78%;height:38px;border-radius:50%;background:#f13cff4d;filter:blur(30px)}.courier{position:relative;z-index:1;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 18px 26px #08000f9c) drop-shadow(0 0 18px #d735f277)}
+.future{position:absolute;bottom:20px;right:22px;left:22px;text-align:center;color:#f6c2fa;font-weight:900;letter-spacing:2px;text-shadow:0 0 16px #ef49f5;z-index:2}
+.formpanel{border:1px solid #dca0f2;border-radius:30px;padding:24px 28px;background:linear-gradient(145deg,rgba(91,28,125,.97),rgba(61,11,85,.96) 48%,rgba(39,5,57,.97));box-shadow:inset 0 2px 20px #ffffff24,inset 0 -14px 35px #18002166,0 20px 50px #08000e99,0 0 30px #b34bdc55;backdrop-filter:blur(17px)}
+.section{padding:0 0 19px;margin-bottom:19px;border-bottom:1px solid #e99af34d}.section:last-of-type{border:0;margin-bottom:6px}.sectionhead{display:flex;align-items:center;gap:13px;margin-bottom:15px}.number{flex:none;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:900;background:linear-gradient(145deg,#f65bff 0%,#a400c0 48%,#4a075c 100%);box-shadow:inset 0 2px 6px #fff9,0 5px 15px #0c0015}.section h2{font-size:19px;margin:0;font-weight:900}.sectionhead small{display:block;color:#f0d8f4;font-size:12px;font-weight:400}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:800;margin:0 0 6px;color:#fff}label i{color:#ff78b9;font-style:normal}
+input,select,textarea{width:100%;min-height:47px;padding:11px 14px;border-radius:17px;border:1px solid #e6a0eea6;color:#fff;background:linear-gradient(180deg,#ffffff24,#ffffff0b);font:600 13px Cairo,Arial;outline:none;box-shadow:inset 0 3px 9px #16001e88,0 4px 12px #11001755;transition:.2s}
+input::placeholder,textarea::placeholder{color:#ebd4ed9c}select option{background:#35103e;color:#fff}textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#ff9aff;box-shadow:0 0 0 3px #ed51ff32,inset 0 2px 8px #17001c77}
+.actions{display:flex;gap:15px;margin-top:10px}.btn{border:1px solid #f4a5ff;border-radius:30px;padding:12px 22px;color:#fff;font:900 16px Cairo;cursor:pointer;flex:1;box-shadow:inset 0 2px 7px #fff6,0 9px 22px #13001b9c;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}.send{background:linear-gradient(110deg,#ed35f2,#8a0ca2 62%,#390049)}.clear{background:linear-gradient(110deg,#793486,#391047)}.btn:disabled{opacity:.6;cursor:wait}
+#status{display:none;margin-top:13px;padding:12px;border-radius:14px;background:#190020c9;border:1px solid #ef9af4;text-align:center;font-size:13px}
+footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:0 2px 7px #100016}footer a{color:#ffd0ff;text-decoration:none;font-weight:900}footer button{border:0;background:none;color:#e9b5f2;text-decoration:underline;cursor:pointer;font:inherit;margin-top:5px}
+#hrOverlay{display:none;position:fixed;inset:0;z-index:20;background:#100016eF;backdrop-filter:blur(12px);padding:20px;overflow:auto}.hrbox{max-width:1050px;margin:4vh auto;background:linear-gradient(145deg,#4a1058,#210629);border:1px solid #ef9af5;border-radius:25px;padding:24px;box-shadow:0 22px 70px #000b}.hrtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.hrtop h2{margin:0}.close{border:1px solid #f1a3fa;background:#521260;color:#fff;border-radius:12px;padding:8px 13px;cursor:pointer}
+.hrlogin{max-width:400px;margin:30px auto;text-align:center}.hrlogin input{margin:12px 0}.hrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{padding:17px;border:1px solid #e89bf1;border-radius:17px;background:#ffffff12;text-align:center}.metric b{display:block;font-size:28px;color:#ff9cff}.metric span{font-size:12px;color:#f2dcf4}
+.hrsection{border:1px solid #d986e8;border-radius:17px;padding:17px;margin:15px 0;background:#1e062b80}.hrsection h3{margin:0 0 12px;font-size:16px}.hrsection p{font-size:12px;color:#eedaf1;line-height:1.8}.hrsection input{margin:7px 0}.hrrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.hrrow .btn{flex:none}.barrow{display:grid;grid-template-columns:130px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.bar{height:13px;background:#ffffff18;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#e52fe9,#f3a4fb);width:0}
+@media(max-width:1050px){.top{grid-template-columns:1fr 1fr}.areas{grid-column:1/-1}.layout{grid-template-columns:1fr}.visual{min-height:570px}.courier-wrap{height:330px;width:min(80%,400px)}}
+@media(max-width:650px){.shell{padding:12px}.top{grid-template-columns:1fr;justify-items:center;gap:12px}.company{border:0}.areas{grid-column:auto;width:100%;border-radius:22px}.layout{margin-top:16px;gap:16px}.visual{min-height:460px;padding:22px 17px}.visual h1{font-size:36px}.visual .motto{font-size:17px}.courier-wrap{height:280px;width:min(86%,340px)}.formpanel{padding:17px;border-radius:23px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{flex-direction:column}.section h2{font-size:16px}.hrgrid{grid-template-columns:1fr}.barrow{grid-template-columns:100px 1fr 30px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top">
+ <div class="brand"><div><img class="logo" src="https://raw.githubusercontent.com/manar110594-source/zoz-sales-formDONE6/main/zoz-brand-logo.webp" alt="شعار ZOZ"><a href="https://zoz-app.com/" target="_blank" rel="noopener">zoz-app.com</a></div></div>
+ <div class="company"><strong>شركة ZOZ</strong><p>استمارة التقديم لوظيفة مندوب مبيعات ميداني<br>(Outdoor Sales)</p></div>
+ <div class="areas"><b>⌖ المناطق المستهدفة:</b><span>مدينة نصر • مصر الجديدة • المعادي • أكتوبر • المهندسين • العجوزة • الدقي • الزمالك • وسط البلد</span></div>
+</header>
+<div class="layout">
+<aside class="visual"><h1>كن جزءًا من <em>فريقنا المتميز</em></h1><p class="motto">معًا نحقق المزيد ...</p><div class="dash"></div>
+<div class="perks"><div class="perk"><b>↗</b>تطور وتطور مهني</div><div class="perk"><b>♟</b>بيئة عمل محفزة</div><div class="perk"><b>★</b>فريق عمل احترافي</div></div>
+<div class="courier-wrap"><img class="courier" src="https://raw.githubusercontent.com/manar110594-source/zoz-sales-formDONE6/main/zoz-courier.webp" alt="مندوب توصيل ZOZ على دراجة نارية"></div><div class="future">Build Your Future　➜</div></aside>
+<form class="formpanel" id="applicationForm">
+<section class="section"><div class="sectionhead"><span class="number">1</span><div><h2>البيانات الشخصية والمؤهل الدراسي</h2><small>يرجى إدخال بياناتكم الشخصية وتفاصيل المؤهل الدراسي بدقة</small></div></div>
+<div class="fields">
+<div class="field"><label>الاسم بالكامل <i>*</i></label><input name="name" required placeholder="مثال: أحمد محمد محمود"></div>
+<div class="field"><label>رقم الهاتف المحمول (يفضل واتساب) <i>*</i></label><input name="phone" required inputmode="tel" pattern="01[0-2,5][0-9]{8}" placeholder="01xxxxxxxxx"></div>
+<div class="field"><label>السن <i>*</i></label><input name="age" required type="number" min="18" max="70" placeholder="مثال: 25"></div>
+<div class="field"><label>المؤهل الدراسي <i>*</i></label><select name="qualification" required><option value="">-- اختر المؤهل الدراسي --</option><option>ثانوية عامة</option><option>دبلوم</option><option>معهد متوسط</option><option>بكالوريوس</option><option>ليسانس</option><option>طالب جامعي</option><option>دراسات عليا</option><option>أخرى</option></select></div>
+<div class="field full"><label>تفاصيل المؤهل الدراسي (الكلية / المعهد / التخصص / الفرقة الدراسية) <i>*</i></label><input name="qualificationDetails" required placeholder="مثال: بكالوريوس تجارة قسم إدارة أعمال — أو ليسانس حقوق — أو طالب بالفرقة الثالثة نظم ومعلومات"></div>
+</div></section>
+<section class="section"><div class="sectionhead"><span class="number">2</span><div><h2>نطاق العمل الجغرافي والخبرة المهنية</h2><small>يرجى تحديد المنطقة المطلوبة للعمل ومستوى الخبرة وأنسب موعد للمقابلة</small></div></div>
+<div class="fields">
+<div class="field"><label>المنطقة المطلوبة للعمل <i>*</i></label><select name="zone" id="zone" required><option value="">-- اختر المنطقة المستهدفة --</option><option>مدينة نصر</option><option>مصر الجديدة</option><option>المعادي</option><option>أكتوبر</option><option>المهندسين</option><option>العجوزة</option><option>الدقي</option><option>الزمالك</option><option>وسط البلد</option><option value="أخرى">منطقة أخرى</option></select></div>
+<div class="field"><label>مستوى الخبرة <i>*</i></label><select name="experienceLevel" required><option value="">-- اختر مستوى الخبرة --</option><option>بدون خبرة / حديث التخرج</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>من 3 إلى 5 سنوات</option><option>أكثر من 5 سنوات</option></select></div>
+<div class="field full" id="otherZoneWrap" hidden><label>اكتب المنطقة الأخرى <i>*</i></label><input id="otherZone" placeholder="اكتب اسم المنطقة"></div>
+<div class="field full"><label>العنوان التفصيلي / محل الإقامة <i>*</i></label><input name="address" required placeholder="مثال: شارع عباس العقاد - مدينة نصر"></div>
+<div class="field"><label>أنسب موعد لإجراء المقابلة الشخصية (الإنترفيو) <i>*</i></label><select name="preferredTime" required><option value="">اختر الموعد</option><option>في أي وقت بين 12 ظهراً و 4 عصراً</option><option>12:00 ظهراً</option><option>1:00 ظهراً</option><option>2:00 ظهراً</option><option>3:00 عصراً</option><option>4:00 عصراً</option></select></div>
+<div class="field full"><label>الخبرات السابقة في مجال المبيعات (Outdoor / Indoor / Telesales) <i>*</i></label><textarea name="experience" required placeholder="يرجى ذكر الشركات التي عملتم بها ومدة الخبرة باختصار، أو كتابة (حديث التخرج / بدون خبرة سابقة)..."></textarea></div>
+</div></section>
+<section class="section"><div class="sectionhead"><span class="number">3</span><div><h2>مصدر التعرف على الوظيفة</h2><small>يرجى اختيار المنصة وتحديد اسم المجموعة أو القناة التي تم الاطلاع على الإعلان من خلالها</small></div></div>
+<div class="fields"><div class="field"><label>مصدر الإعلان <i>*</i></label><select name="source" id="source" required><option value="">اختر المصدر</option><option>فيسبوك (Facebook)</option><option>واتساب (WhatsApp)</option><option>تليجرام (Telegram)</option><option>لينكدإن (LinkedIn)</option><option>ترشيح من صديق / موظف</option><option>مصدر آخر</option></select></div><div class="field"><label>اسم الجروب / القناة / جهة الترشيح <i>*</i></label><select id="sourceGroup" required disabled><option value="">اختاري مصدر الإعلان أولاً</option></select></div><div class="field full" id="groupOtherWrap" hidden><label>اكتبي اسم الجروب أو القناة أو المصدر <i>*</i></label><input id="groupOther" placeholder="اكتبي الاسم بالتحديد"></div></div></section>
+<div class="actions"><button class="btn send" id="submitBtn" type="submit">إرسال طلب التقديم　➜</button><button class="btn clear" type="reset">مسح البيانات　↻</button></div><div id="status" role="status"></div>
+</form></div>
+<footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
+</main>
+<div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="logoutHR()">تسجيل الخروج</button></div>
+<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR"><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
+<div id="hrDashboard" hidden>
+
+<div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
+<div class="hrsection"><h3>تحليل مصادر التقديم</h3><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
+<div class="hrsection"><h3>إعدادات الربط الخارجي</h3><p>ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.</p>
+<label>رابط Google Apps Script / Webhook</label><input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+<div class="hrrow"><button class="btn send" onclick="saveWebhook()">حفظ رابط الربط</button><button class="btn clear" onclick="copyFormLink()">نسخ رابط الفورم</button><span id="webhookStatus" style="font-size:12px"></span></div>
+<p>صيغة البيانات المرسلة JSON وتشمل الاسم والهاتف والعمر والمؤهل والمنطقة والخبرة وموعد المقابلة ومصدر الإعلان واسم المجموعة وتاريخ التقديم. في Google Apps Script استقبليها داخل doPost(e) من e.postData.contents.</p>
+</div>
+<div class="hrsection"><h3>بيانات المتصفح</h3><div class="hrrow"><button class="btn clear" onclick="exportLeads()">تنزيل CSV</button><button class="btn clear" onclick="clearLocalStats()">مسح الإحصائيات المحلية</button></div></div>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://siaumvumrujtlfvgtamk.supabase.co";
+const SUPABASE_KEY="sb_publishable_E2UlcKpwlf1WZeJZ-Wo1_wb_kZS_Yr1";
+const TENANT_ID="d47c37b0-38f0-41b7-857b-30ec9c9c2ee3";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let centralLeads=[];
+const form=document.getElementById('applicationForm'),zone=document.getElementById('zone'),otherWrap=document.getElementById('otherZoneWrap'),otherZone=document.getElementById('otherZone'),source=document.getElementById('source'),sourceGroup=document.getElementById('sourceGroup'),groupOtherWrap=document.getElementById('groupOtherWrap'),groupOther=document.getElementById('groupOther'),statusBox=document.getElementById('status'),submitBtn=document.getElementById('submitBtn');
+const HOOK_KEY='zoz_outdoor_sales_webhook_v1';
+zone.addEventListener('change',()=>{const show=zone.value==='أخرى';otherWrap.hidden=!show;otherZone.required=show;if(!show)otherZone.value=''});
+const sourceChoices={
+'فيسبوك (Facebook)':['وظائف القاهرة الكبرى','وظائف مدينة نصر ومصر الجديدة','وظائف المعادي وحلوان','وظائف 6 أكتوبر والشيخ زايد','وظائف المهندسين والدقي والعجوزة','فرص عمل للشباب وحديثي التخرج','وظائف مبيعات وتسويق','جروب وظائف عام على فيسبوك'],
+'واتساب (WhatsApp)':['جروب وظائف القاهرة','جروب وظائف مدينة نصر ومصر الجديدة','جروب وظائف المعادي','جروب وظائف أكتوبر والشيخ زايد','جروب وظائف المبيعات','جروب فرص عمل للشباب','جروب ترشيحات الوظائف','جروب واتساب آخر'],
+'تليجرام (Telegram)':['قناة وظائف القاهرة','قناة وظائف مصر','قناة وظائف مدينة نصر ومصر الجديدة','قناة وظائف المعادي','قناة وظائف أكتوبر والشيخ زايد','قناة وظائف المبيعات','قناة فرص عمل للشباب','قناة تليجرام أخرى'],
+'لينكدإن (LinkedIn)':['LinkedIn Jobs','وظائف ومبيعات في مصر','Sales & Marketing Jobs Egypt','فرص عمل القاهرة الكبرى','منشور صفحة شركة / مسؤول توظيف'],
+'ترشيح من صديق / موظف':['صديق','أحد أفراد العائلة','موظف حالي في ZOZ','موظف سابق','مسؤول توظيف / HR','ترشيح شخصي آخر'],
+'مصدر آخر':['بحث Google','موقع توظيف','إعلان ممول','زيارة مباشرة / معرفة سابقة','مصدر آخر']};
+function updateSourceGroups(){const opts=sourceChoices[source.value]||[];sourceGroup.innerHTML='<option value=\"\">-- اختاري الجروب أو القناة --</option>'+opts.map(x=>'<option>'+x+'</option>').join('')+'<option value=\"__other__\">اسم غير موجود بالقائمة / أخرى</option>';sourceGroup.disabled=!opts.length;sourceGroup.required=!!opts.length;groupOtherWrap.hidden=true;groupOther.required=false;groupOther.value=''}
+source.addEventListener('change',updateSourceGroups);sourceGroup.addEventListener('change',()=>{const show=sourceGroup.value==='__other__';groupOtherWrap.hidden=!show;groupOther.required=show;if(!show)groupOther.value=''});
+form.addEventListener('reset',()=>setTimeout(()=>{otherWrap.hidden=true;otherZone.required=false;sourceGroup.innerHTML='<option value=\"\">اختاري مصدر الإعلان أولاً</option>';sourceGroup.disabled=true;sourceGroup.required=false;groupOtherWrap.hidden=true;groupOther.required=false},0));
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form).entries());d.zone=zone.value==='أخرى'?otherZone.value:zone.value;d.groupName=sourceGroup.value==='__other__'?groupOther.value:sourceGroup.value;d.fullName=d.name;d.submittedAt=new Date().toISOString();submitBtn.disabled=true;submitBtn.textContent='جارٍ إرسال الطلب...';statusBox.style.display='block';statusBox.textContent='جارٍ تسجيل بيانات التقديم...';
+try{const res=await fetch('https://siaumvumrujtlfvgtamk.supabase.co/functions/v1/zoz-recruitment-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const result=await res.json().catch(()=>({}));if(!res.ok||result.ok!==true)throw new Error('تعذر تأكيد تسجيل الطلب. برجاء المحاولة مرة أخرى.');
+const hook=localStorage.getItem(HOOK_KEY);if(hook){try{await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});statusBox.textContent='تم تسجيل الطلب في نظام ZOZ وإرسال نسخة إلى رابط الربط المحفوظ.'}catch{statusBox.textContent='تم تسجيل الطلب في نظام ZOZ، وتعذر تأكيد إرسال نسخة رابط الربط الخارجي.'}}else{statusBox.textContent='تم استلام طلب التقديم وتسجيله بنجاح. سيتم فتح واتساب برسالة تأكيد جاهزة.'}const waText='تأكيد تقديم طلب توظيف لدى شركة ZOZ%0Aأؤكد أنني قمت بإرسال استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales) بنجاح.%0Aالاسم: '+encodeURIComponent(d.name)+'%0Aرقم الهاتف: '+encodeURIComponent(d.phone)+'%0Aالمنطقة: '+encodeURIComponent(d.zone)+'%0Aمصدر الإعلان: '+encodeURIComponent(d.source)+'%0Aاسم الجروب/القناة: '+encodeURIComponent(d.groupName||'غير محدد')+'%0Aرقم متابعة HR: 01041888484';setTimeout(()=>{window.location.href='https://wa.me/201041888484?text='+waText},900);form.reset();
+}catch(err){statusBox.textContent=err.message||'حدث خطأ أثناء الإرسال. حاول مرة أخرى.'}finally{submitBtn.disabled=false;submitBtn.textContent='إرسال طلب التقديم　➜'}});
+function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrPassword').value='';document.getElementById('hrError').textContent='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
+function closeHR(){document.getElementById('hrOverlay').style.display='none'}
+async function loginHR(){
+ const password=document.getElementById('hrPassword').value;
+ const err=document.getElementById('hrError');err.textContent='';
+ if(!password){err.textContent='اكتبي كلمة مرور HR.';return}
+ const btn=document.querySelector('#hrLogin button');btn.disabled=true;btn.textContent='جارٍ التحقق...';
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/zoz-hr-dashboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.ok!==true)throw new Error(result.error==='invalid_password'?'كلمة المرور غير صحيحة.':result.error==='rate_limited'?'محاولات كثيرة. انتظري 10 دقائق ثم حاولي مرة أخرى.':'تعذر التحقق من الدخول أو تحميل الطلبات.');
+  centralLeads=result.rows||[];
+  document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;
+  document.getElementById('webhookUrl').value=localStorage.getItem(HOOK_KEY)||'';
+  renderAnalytics();
+ }catch(e){err.textContent=e.message||'تعذر الدخول.'}
+ finally{btn.disabled=false;btn.textContent='دخول آمن'}
+}
+async function logoutHR(){try{await db.auth.signOut()}catch(_){}centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value='';closeHR()}
+function renderAnalytics(){
+ const a=centralLeads,counts={};a.forEach(x=>{const s=x.source||x.data?.source||'غير محدد';counts[s]=(counts[s]||0)+1});
+ const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);
+ document.getElementById('totalCount').textContent=a.length;
+ document.getElementById('topSource').textContent=sorted[0]?.[0]||'—';
+ document.getElementById('groupsCount').textContent=new Set(a.map(x=>x.data?.groupName||x.data?.sourceGroup).filter(Boolean)).size;
+ const max=sorted[0]?.[1]||1;
+ document.getElementById('sourceBars').innerHTML=sorted.length?sorted.map(([s,n])=>'<div class="barrow"><span>'+escapeHTML(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<p>لا توجد طلبات في قاعدة البيانات حتى الآن.</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveWebhook(){const v=document.getElementById('webhookUrl').value.trim();if(v&&!/^https:\/\//i.test(v)){document.getElementById('webhookStatus').textContent='الرابط يجب أن يبدأ بـ https://';return}if(v)localStorage.setItem(HOOK_KEY,v);else localStorage.removeItem(HOOK_KEY);document.getElementById('webhookStatus').textContent=v?'تم حفظ رابط الربط على هذا المتصفح':'تم مسح رابط الربط'}
+function copyFormLink(){navigator.clipboard?.writeText(location.href);document.getElementById('webhookStatus').textContent='تم نسخ رابط الفورم'}
+function exportLeads(){const a=centralLeads;if(!a.length){alert('لا توجد طلبات متاحة للتنزيل');return}const cols=['submitted_at','full_name','phone','position_applied','source','area','duplicate_status'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-central-applications.csv';l.click();URL.revokeObjectURL(u)}
+function clearLocalStats(){alert('لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.')}
+</script>
+<style>
+#zozLangToggle{position:fixed;top:16px;left:18px;z-index:99999;border:1px solid #f3b5ff;border-radius:999px;padding:9px 17px;background:linear-gradient(120deg,#ef35f2,#641078);color:#fff;font:900 14px Cairo,Arial;box-shadow:0 8px 24px #12001a99;cursor:pointer}
+html[dir="ltr"] .shell{direction:ltr}html[dir="rtl"] .shell{direction:rtl}
+html[dir="ltr"] .sectionhead{text-align:left}html[dir="ltr"] label{text-align:left}
+@media(max-width:850px){#zozLangToggle{top:10px;left:10px;padding:7px 13px}}
+</style>
+<button id="zozLangToggle" type="button" aria-label="Switch language">EN</button>
+<script>
+(()=> {
+ const dict={
+ "استمارة التقديم":"Job Application Form","البيانات الشخصية والمؤهل الدراسي":"Personal Information & Education",
+ "يرجى إدخال بياناتكم الشخصية وتفاصيل المؤهل الدراسي بدقة":"Please enter your personal and education details accurately",
+ "الاسم بالكامل":"Full Name","رقم الهاتف المحمول (يفضل واتساب)":"Mobile Number (WhatsApp preferred)","السن":"Age",
+ "المؤهل الدراسي":"Education Level","-- اختر المؤهل الدراسي --":"-- Select education level --",
+ "ثانوية عامة":"High School","دبلوم":"Diploma","معهد متوسط":"Intermediate Institute","بكالوريوس":"Bachelor's Degree",
+ "ليسانس":"Bachelor of Laws / Arts","طالب جامعي":"University Student","دراسات عليا":"Postgraduate","أخرى":"Other",
+ "تفاصيل المؤهل الدراسي (الكلية / المعهد / التخصص / الفرقة الدراسية)":"Education Details (College / Institute / Major / Year)",
+ "نطاق العمل الجغرافي والخبرة المهنية":"Preferred Work Area & Experience",
+ "يرجى تحديد المنطقة المطلوبة للعمل ومستوى الخبرة وأنسب موعد للمقابلة":"Select your preferred work area, experience level and interview time",
+ "المنطقة المطلوبة للعمل":"Preferred Work Area","-- اختر المنطقة المستهدفة --":"-- Select a work area --",
+ "مدينة نصر":"Nasr City","مصر الجديدة":"Heliopolis","المعادي":"Maadi","أكتوبر":"6th of October","المهندسين":"Mohandessin",
+ "العجوزة":"Agouza","الدقي":"Dokki","الزمالك":"Zamalek","وسط البلد":"Downtown","منطقة أخرى":"Other Area",
+ "مستوى الخبرة":"Experience Level","-- اختر مستوى الخبرة --":"-- Select experience level --",
+ "بدون خبرة / حديث التخرج":"No experience / Fresh graduate","أقل من سنة":"Less than 1 year",
+ "من سنة إلى 3 سنوات":"1–3 years","من 3 إلى 5 سنوات":"3–5 years","أكثر من 5 سنوات":"More than 5 years",
+ "اكتب المنطقة الأخرى":"Enter Other Area","العنوان التفصيلي / محل الإقامة":"Full Address / Residence",
+ "أنسب موعد لإجراء المقابلة الشخصية (الإنترفيو)":"Preferred Interview Time","اختر الموعد":"Select a time",
+ "في أي وقت بين 12 ظهراً و 4 عصراً":"Any time between 12 PM and 4 PM","12:00 ظهراً":"12:00 PM",
+ "1:00 ظهراً":"1:00 PM","2:00 ظهراً":"2:00 PM","3:00 عصراً":"3:00 PM","4:00 عصراً":"4:00 PM",
+ "الخبرات السابقة في مجال المبيعات (Outdoor / Indoor / Telesales)":"Previous Sales Experience (Outdoor / Indoor / Telesales)",
+ "يرجى ذكر الشركات التي عملتم بها ومدة الخبرة باختصار، أو كتابة (حديث التخرج / بدون خبرة سابقة)...":"Briefly mention previous employers and experience, or write (Fresh graduate / No experience)...",
+ "مصدر التعرف على الوظيفة":"How Did You Hear About This Job?","يرجى اختيار المنصة وتحديد اسم المجموعة أو القناة التي تم الاطلاع على الإعلان من خلالها":"Select the platform and specify the group or channel where you saw the job post",
+ "مصدر الإعلان":"Job Source","اختر المصدر":"Select a source","فيسبوك (Facebook)":"Facebook","واتساب (WhatsApp)":"WhatsApp",
+ "تليجرام (Telegram)":"Telegram","لينكدإن (LinkedIn)":"LinkedIn","ترشيح من صديق / موظف":"Friend / Employee Referral",
+ "مصدر آخر":"Other Source","اسم الجروب / القناة / جهة الترشيح":"Group / Channel / Referrer",
+ "اختاري مصدر الإعلان أولاً":"Choose a source first","-- اختاري الجروب أو القناة --":"-- Select a group or channel --",
+ "اسم غير موجود بالقائمة / أخرى":"Not listed / Other","اكتبي اسم الجروب أو القناة أو المصدر":"Enter group, channel or source name",
+ "اكتبي الاسم بالتحديد":"Enter the exact name","مثال: أحمد محمد محمود":"e.g. Ahmed Mohamed Mahmoud",
+ "مثال: 25":"e.g. 25","اكتب اسم المنطقة":"Enter area name","مثال: شارع عباس العقاد - مدينة نصر":"e.g. Abbas El Akkad St., Nasr City",
+ "إرسال طلب التقديم　➜":"Submit Application　➜","مسح البيانات　↻":"Clear Form　↻","دخول HR":"HR Login",
+ "إدارة الموارد البشرية":"Human Resources Management","لوحة إدارة الموارد البشرية — ZOZ":"ZOZ — HR Dashboard",
+ "تسجيل الخروج":"Sign Out","دخول إدارة الموارد البشرية — كلمة المرور فقط.":"HR access — password only.",
+ "كلمة مرور HR":"HR Password","دخول آمن":"Secure Login","إجمالي الطلبات المركزية":"Total Applications",
+ "أكثر مصدر جذبًا":"Top Application Source","مجموعات / قنوات مسجلة":"Registered Groups / Channels",
+ "تحليل مصادر التقديم":"Application Source Analysis",
+ "ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.":"Note: Data is read from ZOZ central database after HR authentication. Passwords and application records are not stored in this browser.",
+ "إعدادات الربط الخارجي":"External Integration Settings",
+ "ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.":"Enter your published Google Apps Script Web App URL or your app webhook. After saving, each new application will also be sent to that URL.",
+ "رابط Google Apps Script / Webhook":"Google Apps Script / Webhook URL",
+ "حفظ رابط الربط":"Save Integration URL","نسخ رابط الفورم":"Copy Form Link",
+ "صيغة البيانات المرسلة JSON وتشمل الاسم والهاتف والعمر والمؤهل والمنطقة والخبرة وموعد المقابلة ومصدر الإعلان واسم المجموعة وتاريخ التقديم. في Google Apps Script استقبليها داخل doPost(e) من e.postData.contents.":"The JSON payload includes name, phone, age, education, area, experience, interview time, source, group and submission date. In Google Apps Script, receive it in doPost(e) from e.postData.contents.",
+ "بيانات المتصفح":"Browser Data","تنزيل CSV":"Download CSV","مسح الإحصائيات المحلية":"Clear Local Statistics",
+ "جارٍ إرسال الطلب...":"Submitting application...","جارٍ تسجيل بيانات التقديم...":"Saving your application...",
+ "تعذر تأكيد تسجيل الطلب. برجاء المحاولة مرة أخرى.":"Could not confirm your application. Please try again.",
+ "تم استلام طلب التقديم وتسجيله بنجاح. سيتم فتح واتساب برسالة تأكيد جاهزة.":"Your application was received successfully. WhatsApp will open with a confirmation message.",
+ "تم تسجيل الطلب في نظام ZOZ وإرسال نسخة إلى رابط الربط المحفوظ.":"Application saved in ZOZ and sent to the saved integration URL.",
+ "تم تسجيل الطلب في نظام ZOZ، وتعذر تأكيد إرسال نسخة رابط الربط الخارجي.":"Application saved in ZOZ, but the external integration could not be confirmed.",
+ "حدث خطأ أثناء الإرسال. حاول مرة أخرى.":"An error occurred while submitting. Please try again.",
+ "اكتبي كلمة مرور HR.":"Enter the HR password.","جارٍ التحقق...":"Verifying...",
+ "كلمة المرور غير صحيحة.":"Incorrect password.","محاولات كثيرة. انتظري 10 دقائق ثم حاولي مرة أخرى.":"Too many attempts. Wait 10 minutes and try again.",
+ "تعذر التحقق من الدخول أو تحميل الطلبات.":"Could not authenticate or load applications.","تعذر الدخول.":"Login failed.",
+ "لا توجد طلبات في قاعدة البيانات حتى الآن.":"No applications in the database yet.",
+ "الرابط يجب أن يبدأ بـ https://":"The URL must start with https://",
+ "تم حفظ رابط الربط على هذا المتصفح":"Integration URL saved in this browser","تم مسح رابط الربط":"Integration URL cleared",
+ "تم نسخ رابط الفورم":"Form link copied","لا توجد طلبات متاحة للتنزيل":"No applications available to download",
+ "لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.":"There are no local statistics to clear; data is stored centrally in ZOZ."
+ };
+ const originals=new WeakMap(), attrOriginals=new WeakMap();
+ const langKey='ZOZ_FORM_LANGUAGE';
+ let lang=localStorage.getItem(langKey)||'ar';
+ function walk(root){
+  if(root.nodeType===Node.TEXT_NODE){
+   const p=root.parentElement;if(!p||p.closest('script,style'))return;
+   if(!originals.has(root))originals.set(root,root.nodeValue);
+   const raw=originals.get(root).trim();
+   if(!raw)return;
+   const translated=dict[raw];
+   if(lang==='en'&&translated)root.nodeValue=root.nodeValue.replace(raw,translated);
+   else if(lang==='ar')root.nodeValue=originals.get(root);
+   return;
+  }
+  if(root.nodeType!==Node.ELEMENT_NODE)return;
+  if(root.matches('script,style'))return;
+  if(root.tagName==='OPTION'&&!root.hasAttribute('value'))root.setAttribute('value',root.textContent);
+  ['placeholder','aria-label','title'].forEach(a=>{
+   if(!root.hasAttribute(a))return;
+   let m=attrOriginals.get(root)||{};if(!(a in m)){m[a]=root.getAttribute(a);attrOriginals.set(root,m)}
+   if(lang==='en'&&dict[m[a]])root.setAttribute(a,dict[m[a]]);
+   if(lang==='ar')root.setAttribute(a,m[a]);
+  });
+  root.childNodes.forEach(walk);
+ }
+ function apply(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=lang==='ar'?'rtl':'ltr';
+  walk(document.body);
+  const b=document.getElementById('zozLangToggle');if(b)b.textContent=lang==='ar'?'English':'العربية';
+ }
+ document.getElementById('zozLangToggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem(langKey,lang);apply()});
+ const observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>walk(n))));
+ observer.observe(document.body,{subtree:true,childList:true});
+ apply();
+})();
+</script></body></html>
