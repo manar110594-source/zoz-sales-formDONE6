@@ -498,94 +498,8 @@ body{background:
   <div class="zoz-page-layout">
     <aside class="zoz-promo" aria-label="انضم إلى فريق ZOZ">
       <div class="zoz-promo-city zoz-courier-art" aria-hidden="true">
-        <svg viewBox="0 0 620 520" role="img" aria-label="مندوب توصيل على دراجة نارية" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="zozBikeBody" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#ffb9f1"/><stop offset=".48" stop-color="#b82caa"/><stop offset="1" stop-color="#5b0c66"/>
-            </linearGradient>
-            <linearGradient id="zozBox" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#e95bd0"/><stop offset="1" stop-color="#690c72"/>
-            </linearGradient>
-            <filter id="zozGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M48 444 Q190 414 300 441 T572 426" stroke="#f7a5ec" stroke-width="3" opacity=".55"/>
-            <path d="M90 467 Q230 445 342 465 T565 453" stroke="#fff" stroke-width="1.5" opacity=".35"/>
-            <path d="M95 355 Q180 300 245 340 T370 323 T535 260" stroke="#ff9bea" stroke-width="3" stroke-dasharray="5 13" opacity=".8" filter="url(#zozGlow)"/>
-            <path d="M525 243 l10 17 -19 1" stroke="#ffb5ef" stroke-width="3"/>
-            <circle cx="96" cy="354" r="8" stroke="#ffd5f8" stroke-width="3"/>
-            <circle cx="372" cy="322" r="8" stroke="#ffd5f8" stroke-width="3"/>
-            <circle cx="535" cy="260" r="8" stroke="#ffd5f8" stroke-width="3"/>
-          </g>
-          <!-- Rear wheel -->
-          <circle cx="170" cy="408" r="67" fill="#26052f" stroke="#f8b5ef" stroke-width="7"/>
-          <circle cx="170" cy="408" r="48" fill="none" stroke="#bd64bd" stroke-width="3"/>
-          <circle cx="170" cy="408" r="10" fill="#ffd7f8"/>
-          <g stroke="#d98bd4" stroke-width="3" opacity=".9">
-            <path d="M170 360v96M122 408h96M136 374l68 68M204 374l-68 68"/>
-          </g>
-          <!-- Front wheel -->
-          <circle cx="468" cy="408" r="62" fill="#26052f" stroke="#f8b5ef" stroke-width="7"/>
-          <circle cx="468" cy="408" r="43" fill="none" stroke="#bd64bd" stroke-width="3"/>
-          <circle cx="468" cy="408" r="9" fill="#ffd7f8"/>
-          <g stroke="#d98bd4" stroke-width="3" opacity=".9">
-            <path d="M468 365v86M425 408h86M438 378l60 60M498 378l-60 60"/>
-          </g>
-          <!-- Motorcycle frame and body -->
-          <path d="M170 405 L260 330 L360 405 L468 408 L415 315 L340 315 L260 330"
-                stroke="#f6c0ef" stroke-width="12"/>
-          <path d="M232 343 Q275 300 348 306 L408 326 Q425 334 414 352 L368 375 L270 374 Q236 370 232 343Z"
-                fill="url(#zozBikeBody)" stroke="#ffd5f8" stroke-width="5"/>
-          <path d="M268 329 Q310 295 367 313 L390 331 L322 341Z" fill="#3b0b48" stroke="#f8b8ee" stroke-width="4"/>
-          <path d="M405 320 L448 302 L470 311 L447 333" stroke="#ffd4f7" stroke-width="7"/>
-          <path d="M445 302 L477 292" stroke="#ffd4f7" stroke-width="6"/>
-          <path d="M445 300 L457 281 L483 281" stroke="#ffd4f7" stroke-width="5"/>
-          <path d="M250 373 L232 404 L208 405" stroke="#f6c0ef" stroke-width="7"/>
-          <path d="M355 373 L375 405 L395 405" stroke="#f6c0ef" stroke-width="7"/>
-          <path d="M215 405 Q228 385 250 386" stroke="#ff9be9" stroke-width="5"/>
-          <path d="M414 351 L440 359 L455 388" stroke="#ffb6ef" stroke-width="6"/>
-          <path d="M432 359 L458 359" stroke="#fff" stroke-width="5"/>
-          <path d="M232 344 L214 322 L195 322" stroke="#ffd4f7" stroke-width="6"/>
-          <path d="M192 322 L179 310" stroke="#ffd4f7" stroke-width="5"/>
-          <path d="M177 310 L158 310" stroke="#ffd4f7" stroke-width="5"/>
-          <!-- Courier legs -->
-          <path d="M328 280 L354 335 L400 365" stroke="#1e092b" stroke-width="25"/>
-          <path d="M326 280 L352 335 L399 365" stroke="#f0a8e4" stroke-width="4"/>
-          <path d="M400 365 L424 378" stroke="#ffd5f8" stroke-width="14"/>
-          <path d="M286 282 L267 342 L220 365" stroke="#1e092b" stroke-width="24"/>
-          <path d="M267 342 L220 365" stroke="#f0a8e4" stroke-width="4"/>
-          <path d="M220 365 L202 376" stroke="#ffd5f8" stroke-width="13"/>
-          <!-- Courier torso and arm -->
-          <path d="M268 174 Q298 151 332 170 L361 235 L338 292 L274 286 L248 225Z"
-                fill="#31083d" stroke="#f8b5ef" stroke-width="6"/>
-          <path d="M278 185 L319 180 L341 232 L300 251 L270 224Z" fill="url(#zozBikeBody)" stroke="#ffd5f8" stroke-width="4"/>
-          <path d="M337 201 L390 258 L445 284" stroke="#2a0735" stroke-width="22"/>
-          <path d="M337 201 L390 258 L445 284" stroke="#f4b2e9" stroke-width="4"/>
-          <path d="M445 284 L466 278" stroke="#ffd5f8" stroke-width="12"/>
-          <path d="M271 207 L236 263 L207 286" stroke="#2a0735" stroke-width="20"/>
-          <path d="M271 207 L236 263 L207 286" stroke="#f4b2e9" stroke-width="4"/>
-          <path d="M207 286 L190 285" stroke="#ffd5f8" stroke-width="11"/>
-          <!-- Helmet and visor -->
-          <path d="M265 154 Q267 105 318 101 Q362 104 365 151 L350 177 L293 181 Q267 174 265 154Z"
-                fill="url(#zozBikeBody)" stroke="#ffe0fb" stroke-width="6"/>
-          <path d="M292 123 Q323 112 348 130 L350 151 L291 151Z" fill="#21072e" stroke="#f5b5e9" stroke-width="4"/>
-          <path d="M351 149 L374 159 L354 168" stroke="#ffe0fb" stroke-width="5"/>
-          <path d="M294 164 L344 164" stroke="#ffe0fb" stroke-width="4"/>
-          <!-- Branded delivery backpack -->
-          <path d="M206 174 Q207 158 226 157 L271 164 Q286 169 285 188 L276 272 Q272 291 253 290 L204 281 Q188 277 191 259Z"
-                fill="url(#zozBox)" stroke="#ffd8f8" stroke-width="6"/>
-          <path d="M207 178 L266 185 L260 263 L201 254Z" fill="none" stroke="#f5a8e7" stroke-width="3"/>
-          <path d="M219 195 L247 198 L247 229 L219 226Z" fill="#3b0845" stroke="#fff" stroke-width="2"/>
-          <text x="233" y="219" fill="#fff" font-size="17" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif">ZOZ</text>
-          <path d="M218 159 L222 143 Q225 133 237 135 L260 139 Q271 142 270 155" stroke="#ffd8f8" stroke-width="5"/>
-          <!-- small delivery parcel -->
-          <path d="M64 414 L102 397 L139 414 L101 435Z" fill="#f3b7e8" stroke="#fff" stroke-width="3"/>
-          <path d="M64 414v38l37 19v-36Z" fill="#a63a9a" stroke="#f8c8f2" stroke-width="3"/>
-          <path d="M101 435v36l38-19v-38Z" fill="#70216f" stroke="#f8c8f2" stroke-width="3"/>
-          <path d="M101 435v36" stroke="#fff" stroke-width="2"/>
-        </svg>
+        <img src="https://manar110594-source.github.io/zoz-sales-formDONE6/zoz-courier-rider.svg"
+             alt="" loading="eager" decoding="async" />
       </div>
       <div class="zoz-promo-copy">
         <h2>كن جزءًا من<br><span>فريقنا المتميز</span></h2>
@@ -613,6 +527,10 @@ body{background:
         حالة الإرسال: جاري المزامنة...
       </div>
       <div id="submittedSummary" class="max-w-md mx-auto bg-[#FDF7FA] border border-[#D8BFD2] rounded-2xl p-4 text-right text-sm space-y-1.5 text-gray-700"></div>
+      <a id="hrWhatsAppNoticeLink" class="hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white"
+         style="background:linear-gradient(100deg,#b20a91,#5b075e)" target="_blank" rel="noopener">
+        إرسال إشعار التقديم إلى واتساب HR
+      </a>
       <div class="pt-2">
         <button type="button" onclick="resetFormView()" class="px-6 py-3 rounded-xl bg-[#561449] hover:bg-[#380E30] text-white font-bold text-sm transition shadow-md cursor-pointer">
           تسجيل طلب جديد
@@ -1038,6 +956,7 @@ body{background:
 
     async function handleFormSubmit(e) {
       e.preventDefault();
+      const hrWhatsAppTab = window.open("about:blank", "_blank");
       const form = document.getElementById("zozForm");
       const submitBtn = document.getElementById("submitBtn");
       const originalBtnHtml = submitBtn.innerHTML;
@@ -1071,6 +990,20 @@ body{background:
 
       const waDigits = formatEgyptianWhatsApp(phone);
       const waMessage = `Hello ${name}, we are pleased to contact you from ZOZ Company regarding your application for the Sales Representative position.`;
+      const hrNotice = [
+        "تم تقديم طلب جديد على استمارة التوظيف - ZOZ",
+        `الاسم: ${name}`,
+        `رقم الهاتف: ${phone}`,
+        `السن: ${age}`,
+        `المؤهل: ${qualification} - ${qualificationDetails}`,
+        `المنطقة المطلوبة: ${finalZone}`,
+        `العنوان: ${address}`,
+        `مستوى الخبرة: ${experienceLevel}`,
+        `الخبرة السابقة: ${experience || "غير مذكور"}`,
+        `موعد المقابلة: ${preferredTime}`,
+        `مصدر التقديم: ${source || "غير محدد"} - ${groupName || "لا يوجد"}`
+      ].join("\\n");
+      const hrWhatsAppUrl = `https://wa.me/201041888484?text=${encodeURIComponent(hrNotice)}`;
       const whatsappLink = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMessage)}` : "";
       const whatsappFormula = whatsappLink ? `=HYPERLINK("${whatsappLink}", "تواصل واتساب 💬")` : "";
       const payload = {
@@ -1102,6 +1035,12 @@ body{background:
         form.classList.add("hidden");
         document.getElementById("successView").classList.remove("hidden");
         document.getElementById("syncStatusBadge").textContent = "حالة الإرسال: تم الحفظ بنجاح في PeopleCore HR";
+        const hrNoticeLink = document.getElementById("hrWhatsAppNoticeLink");
+        hrNoticeLink.href = hrWhatsAppUrl;
+        hrNoticeLink.classList.remove("hidden");
+        if (hrWhatsAppTab) {
+          hrWhatsAppTab.location.href = hrWhatsAppUrl;
+        }
         const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[ch]));
@@ -1118,6 +1057,7 @@ body{background:
         `;
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
+        if (hrWhatsAppTab && !hrWhatsAppTab.closed) hrWhatsAppTab.close();
         console.error("PeopleCore recruitment submission failed:", err);
         alert(err.message || "تعذر إرسال طلب التقديم. يرجى المحاولة مرة أخرى.");
       } finally {
@@ -1298,5 +1238,44 @@ body{background:
 }
 </style>
 
+
+<style id="zoz-courier-artwork-responsive-final">
+  .zoz-promo-city.zoz-courier-art{
+    position:absolute!important;inset:0 0 auto!important;width:100%!important;height:72%!important;
+    display:flex!important;align-items:flex-end!important;justify-content:center!important;
+    overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;
+    z-index:1!important;pointer-events:none!important;opacity:1!important;
+  }
+  .zoz-promo-city.zoz-courier-art img{
+    display:block!important;width:100%!important;height:100%!important;max-width:100%!important;
+    max-height:100%!important;object-fit:contain!important;object-position:center bottom!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  .zoz-promo{overflow:hidden!important;isolation:isolate!important}
+  .zoz-promo-copy{position:relative!important;z-index:2!important;margin-top:auto!important}
+  .zoz-hr-contact{padding-inline-start:18px!important}
+  .zoz-hr-contact b{font-size:clamp(18px,1.65vw,24px)!important;font-weight:900!important;letter-spacing:.35px!important}
+  @media(min-width:701px){
+    .zoz-page-layout{grid-template-columns:minmax(230px,28%) minmax(0,1fr)!important;gap:clamp(14px,1.8vw,26px)!important;align-items:stretch!important}
+    .zoz-promo{min-height:clamp(680px,calc(100vh - 145px),920px)!important}
+    .zoz-promo-city.zoz-courier-art{height:70%!important}
+    .zoz-page-layout>main{min-width:0!important;width:100%!important;max-width:none!important}
+    #zozForm{width:100%!important;max-width:none!important}
+  }
+  @media(min-width:701px) and (max-width:1100px){
+    .zoz-page-layout{grid-template-columns:minmax(205px,25%) minmax(0,1fr)!important;gap:12px!important;padding:14px!important}
+    .zoz-promo{min-height:680px!important;padding:15px!important}
+    .zoz-promo-city.zoz-courier-art{height:64%!important}
+    .zoz-promo-copy{padding:8px 0!important}
+    .zoz-promo h2{font-size:clamp(19px,2.1vw,26px)!important}
+    .zoz-hr-contact b{font-size:19px!important}
+    #zozForm{padding:clamp(15px,2vw,24px)!important}
+  }
+  @media(max-width:700px){
+    .zoz-page-layout{display:flex!important;flex-direction:column!important}
+    .zoz-promo{min-height:440px!important}
+    .zoz-promo-city.zoz-courier-art{height:68%!important}
+  }
+</style>
 </body>
 </html>
