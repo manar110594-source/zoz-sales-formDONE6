@@ -198,90 +198,112 @@ img,svg,video,canvas{max-width:100%}
 
 <style id="zoz-ai-design-match">
 @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap');
-:root{--neon:#ff39d2;--hot:#e600a9;--violet:#8b18ff;--deep:#32002f;--ink:#4d0644;--glow:rgba(255,38,207,.65)}
+:root{--zoz-wine:#4b003f;--zoz-plum:#76005f;--zoz-magenta:#c00091;--zoz-pink:#f3b7e8;--zoz-pale:#fff7fd;--zoz-ink:#300b35;--zoz-line:#e8b9df}
 *{box-sizing:border-box}
-html,body{margin:0;max-width:100%;overflow-x:hidden}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
 body,body *:not(svg):not(path){font-family:'Alexandria',Tahoma,sans-serif!important}
-body{background:radial-gradient(ellipse at 8% 15%,rgba(255,49,215,.22),transparent 28%),radial-gradient(ellipse at 94% 50%,rgba(163,43,255,.17),transparent 30%),linear-gradient(145deg,#fff5fd 0%,#f9e4f7 50%,#fff7fd 100%)!important;color:var(--ink)!important}
-.zoz-hero{position:relative;isolation:isolate;overflow:hidden;min-height:0!important;padding:35px 18px 30px!important;background:linear-gradient(115deg,#35002f 0%,#76005f 38%,#b00091 72%,#4c005e 100%)!important;box-shadow:0 0 22px rgba(255,38,207,.42),0 18px 45px rgba(88,0,88,.32)!important;border-bottom:2px solid rgba(255,65,219,.9)!important}
-.zoz-hero:before{content:"";position:absolute;z-index:-1;inset:-40%;background:radial-gradient(ellipse at 12% 45%,rgba(255,42,218,.9),transparent 22%),radial-gradient(ellipse at 85% 25%,rgba(173,42,255,.75),transparent 24%),linear-gradient(130deg,transparent 38%,rgba(255,77,225,.45) 39%,rgba(255,255,255,.13) 40%,transparent 43%),linear-gradient(35deg,transparent 58%,rgba(255,52,218,.38) 59%,transparent 62%);filter:blur(1px);animation:zoz-neon-flow 9s ease-in-out infinite alternate}
-.zoz-hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.3;background-image:radial-gradient(rgba(255,255,255,.95) 1.4px,transparent 1.4px);background-size:19px 19px;mask-image:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000)}
-@keyframes zoz-neon-flow{from{transform:translateX(-2%) rotate(-4deg)}to{transform:translateX(2%) rotate(4deg)}}
-.zoz-hero-inner{max-width:1000px;margin:auto;position:relative;z-index:1}
-.zoz-brand{display:flex;align-items:center;justify-content:center;gap:28px;text-align:center;margin:0 auto 27px}
-.zoz-brand-mark{width:96px;height:106px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;border:1px solid rgba(255,100,232,.9);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,35,209,.12));box-shadow:0 0 9px #ff39d2,0 0 24px rgba(255,57,210,.8),inset 0 0 18px rgba(255,57,210,.3)}
-.zoz-brand-mark svg{width:82%;height:82%;filter:drop-shadow(0 0 8px #ff39d2)}
-.zoz-brand-copy h1{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.2;margin:0;color:#fff;text-shadow:0 0 5px #fff,0 0 13px #ff39d2,0 0 27px #ff00bf}
-.zoz-brand-divider{height:2px;width:100%;background:linear-gradient(90deg,transparent,#ff8bea,#fff,#ff39d2,transparent);margin:10px 0;box-shadow:0 0 12px #ff39d2}
-.zoz-brand-copy p{font-size:clamp(15px,2vw,22px);font-weight:600;line-height:1.8;margin:0;color:#fff;text-shadow:0 0 10px rgba(255,69,221,.8)}
-.zoz-location-bar{display:flex;align-items:center;gap:20px;max-width:900px;margin:auto;padding:17px 24px;border:1px solid rgba(255,93,225,.95);border-radius:24px;background:linear-gradient(105deg,rgba(255,255,255,.17),rgba(255,35,209,.17));box-shadow:0 0 9px rgba(255,57,210,.8),0 0 25px rgba(255,57,210,.36),inset 0 0 20px rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.zoz-location-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #ff8be8;color:#fff;background:rgba(255,57,210,.2);box-shadow:0 0 8px #ff39d2,0 0 18px rgba(255,57,210,.65)}
-.zoz-location-icon svg{width:30px;height:30px}
-.zoz-location-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;color:#fff}
-.zoz-location-copy strong{font-size:17px;font-weight:800;text-shadow:0 0 8px #ff39d2}
-.zoz-location-copy span{font-size:15px;font-weight:600;line-height:1.7}
-.zoz-hr-contact{border-inline-start:2px solid rgba(255,120,232,.9);padding-inline-start:22px;display:flex;flex-direction:column;gap:3px;color:#fff;white-space:nowrap}
-main{width:100%;max-width:1040px!important;margin:0 auto!important;padding:36px 18px 56px!important}
-#zozForm{position:relative;width:100%;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,240,252,.94))!important;border:1.5px solid #ff69dc!important;border-radius:30px!important;padding:clamp(20px,3.2vw,36px)!important;box-shadow:0 0 0 1px rgba(255,57,210,.18),0 0 18px rgba(255,57,210,.38),0 18px 55px rgba(118,0,92,.16),inset 0 0 28px rgba(255,207,245,.45)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);gap:30px!important}
-#zozForm:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(125deg,#ff39d2,#fff,#bb38ff,#ff39d2);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
-#zozForm section{width:100%;min-width:0;padding:0;position:relative}
-#zozForm section>div:first-child{display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(232,71,194,.38)!important;padding:0 0 15px!important;margin-bottom:2px}
-#zozForm section>div:first-child>span{width:48px!important;height:48px!important;border-radius:15px!important;background:linear-gradient(145deg,#ff37d2,#8500a9)!important;box-shadow:0 0 8px #ff39d2,0 0 18px rgba(255,57,210,.55)!important;font-size:19px!important;flex:none}
-#zozForm h2{font-size:clamp(17px,2vw,22px)!important;font-weight:800!important;color:#8b006f!important;line-height:1.8!important;text-shadow:0 0 12px rgba(255,57,210,.22)}
-#zozForm section>div:first-child p{font-size:13px!important;color:#916183!important;line-height:1.8}
-#zozForm .grid{min-width:0;column-gap:22px!important;row-gap:19px!important}
-#zozForm label{display:block;color:#4a1041!important;font-size:14px!important;font-weight:700!important;line-height:1.9!important;margin-bottom:6px!important}
-.zoz-field-wrap{position:relative;width:100%;min-width:0}
-.zoz-field-wrap input:not([type=checkbox]):not([type=radio]),.zoz-field-wrap select,.zoz-field-wrap textarea,#zozForm>.zoz-input,#zozForm input.zoz-input{width:100%!important;max-width:100%!important;min-width:0!important;min-height:62px!important;padding:12px 64px 12px 15px!important;border:1.5px solid #e9b1df!important;border-radius:17px!important;background:linear-gradient(180deg,#fff,#fff8fe)!important;color:#4a1041!important;font-size:15px!important;box-shadow:0 0 0 1px rgba(255,57,210,.04),0 4px 13px rgba(106,0,83,.06),inset 0 1px 2px #fff!important;transition:all .2s}
-.zoz-field-wrap input:focus,.zoz-field-wrap select:focus,.zoz-field-wrap textarea:focus,#zozForm input:focus,#zozForm select:focus,#zozForm textarea:focus{outline:none!important;border-color:#ff39d2!important;box-shadow:0 0 0 3px rgba(255,57,210,.17),0 0 13px rgba(255,57,210,.42)!important}
-.zoz-field-icon{position:absolute;z-index:2;right:9px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ff39d2,#8500a9);box-shadow:0 0 7px #ff39d2,0 0 17px rgba(255,57,210,.65);pointer-events:none}
-.zoz-field-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.zoz-field-wrap:has(textarea) .zoz-field-icon{top:18px;transform:none}
-#zozForm .source-card{display:flex;align-items:center;gap:12px;border:1.5px solid #e9b1df!important;border-radius:18px!important;padding:15px!important;background:linear-gradient(145deg,#fff,#fff2fc)!important;transition:all .2s;box-shadow:0 4px 12px rgba(124,0,99,.06)}
-#zozForm .source-card.selected,#zozForm .source-card:hover{border-color:#ff39d2!important;background:#fff0fc!important;box-shadow:0 0 0 2px rgba(255,57,210,.13),0 0 17px rgba(255,57,210,.28)!important}
-#groupDetailBox{border:1.5px solid #f15bce!important;background:#fff2fc!important;border-radius:20px!important;box-shadow:0 0 14px rgba(255,57,210,.15)}
-#zozForm button[type=submit],#submitBtn{min-height:68px!important;border:1px solid #ff83e5!important;border-radius:40px!important;background:linear-gradient(100deg,#ff28ca 0%,#c000a7 48%,#790078 100%)!important;color:#fff!important;box-shadow:0 0 8px #ff39d2,0 0 22px rgba(255,57,210,.72),0 12px 25px rgba(125,0,97,.27)!important;font-size:20px!important;font-weight:800!important;text-shadow:0 1px 3px rgba(50,0,47,.35);transition:all .2s}
-#zozForm button[type=submit]:hover,#submitBtn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 0 12px #ff39d2,0 0 32px rgba(255,57,210,.9)!important}
-#zozForm button[type=reset],#zozForm .reset-button{border:2px solid #e600a9!important;color:#9b007b!important;background:#fff5fd!important;border-radius:40px!important;box-shadow:0 0 12px rgba(255,57,210,.22)!important}
-#successView,#hrSettingsPanel{border-radius:26px!important;border-color:#f16bd1!important;box-shadow:0 0 20px rgba(255,57,210,.22)!important}
-@media(max-width:680px){
- .zoz-hero{padding:24px 13px 21px!important}
- .zoz-brand{gap:13px;margin-bottom:18px}
- .zoz-brand-mark{width:65px;height:75px;border-radius:17px}
- .zoz-brand-copy h1{font-size:26px}
- .zoz-brand-copy p{font-size:12px;line-height:1.8}
- .zoz-brand-divider{margin:7px 0}
- .zoz-location-bar{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:12px 13px;border-radius:18px}
- .zoz-location-icon{width:44px;height:44px}
- .zoz-location-icon svg{width:23px;height:23px}
+body{background:radial-gradient(ellipse at 8% 12%,rgba(226,116,207,.22),transparent 28%),radial-gradient(ellipse at 95% 75%,rgba(192,0,145,.12),transparent 30%),linear-gradient(135deg,#fff8fe 0%,#f8eafa 48%,#fff7fd 100%)!important;color:var(--zoz-ink)!important;line-height:1.75}
+.zoz-hero{position:relative;isolation:isolate;overflow:hidden;padding:14px 3vw!important;background:linear-gradient(105deg,#35002f 0%,#650052 52%,#a50080 100%)!important;border-bottom:3px solid #ed73d4;box-shadow:0 8px 30px rgba(91,0,76,.25)!important}
+.zoz-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 4% 10%,rgba(255,91,222,.5),transparent 25%),radial-gradient(ellipse at 100% 80%,rgba(255,39,192,.35),transparent 32%),linear-gradient(130deg,transparent 55%,rgba(255,255,255,.12) 56%,transparent 64%)}
+.zoz-hero-inner{max-width:1500px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.zoz-brand{display:flex;align-items:center;justify-content:flex-start;gap:18px;text-align:right;margin:0;flex:1;min-width:0}
+.zoz-brand-mark{width:65px;height:72px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;border:1px solid rgba(255,255,255,.65);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,30,190,.14));box-shadow:0 0 15px rgba(255,74,217,.55),inset 0 0 14px rgba(255,255,255,.12)}
+.zoz-brand-mark svg{width:82%;height:82%;filter:drop-shadow(0 0 5px #ff9bea)}
+.zoz-brand-copy h1{font-size:clamp(23px,3vw,35px);font-weight:800;line-height:1.2;margin:0;color:#fff}
+.zoz-brand-divider{display:none}
+.zoz-brand-copy p{font-size:clamp(12px,1.4vw,16px);font-weight:600;line-height:1.65;margin:5px 0 0;color:#fff}
+.zoz-location-bar{display:flex;align-items:center;gap:13px;max-width:460px;margin:0;padding:11px 17px;border:1px solid rgba(255,255,255,.55);border-radius:17px;background:rgba(255,255,255,.12);box-shadow:0 5px 18px rgba(20,0,20,.18),inset 0 0 16px rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.zoz-location-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid #ffc5f1;color:#fff;background:rgba(255,57,210,.18);box-shadow:0 0 10px rgba(255,57,210,.45)}
+.zoz-location-icon svg{width:24px;height:24px}
+.zoz-location-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;color:#fff}
+.zoz-location-copy strong{font-size:13px;font-weight:800}
+.zoz-location-copy span{font-size:11px;font-weight:600;line-height:1.6}
+.zoz-hr-contact{border-inline-start:1px solid rgba(255,255,255,.65);padding-inline-start:13px;display:flex;flex-direction:column;gap:2px;color:#fff;white-space:nowrap;font-size:11px}
+.zoz-page-layout{width:100%;max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,350px) minmax(0,1fr);gap:24px;align-items:stretch;padding:26px 24px 40px}
+.zoz-promo{position:relative;isolation:isolate;overflow:hidden;min-height:760px;border-radius:28px;background:linear-gradient(180deg,rgba(255,244,253,.28),rgba(255,255,255,.88)),linear-gradient(145deg,#f4c9ed,#fff7fd 55%,#eab6e0);border:1px solid #e8b4dc;box-shadow:0 14px 38px rgba(99,0,83,.12);padding:34px 25px;display:flex;flex-direction:column;justify-content:flex-end}
+.zoz-promo:before{content:"";position:absolute;z-index:-2;inset:0 0 29% 0;background:linear-gradient(180deg,rgba(54,0,48,.03),rgba(54,0,48,.12)),linear-gradient(135deg,#b65ca8 0%,#4c1b58 48%,#e6a8d7 100%);clip-path:polygon(0 0,100% 0,100% 85%,0 100%)}
+.zoz-promo:after{content:"ZOZ";position:absolute;z-index:-1;top:25%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font-family:Arial,sans-serif!important;font-size:clamp(65px,8vw,110px);font-weight:900;letter-spacing:-8px;color:rgba(255,255,255,.88);text-shadow:0 5px 24px rgba(35,0,40,.4);padding:20px 30px;border:5px solid rgba(255,255,255,.6);border-radius:12px;box-shadow:0 15px 45px rgba(30,0,30,.25)}
+.zoz-promo-copy{margin-top:auto;background:rgba(255,250,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:25px 20px;box-shadow:0 10px 30px rgba(82,0,72,.1)}
+.zoz-promo h2{font-size:clamp(23px,2.2vw,31px);line-height:1.7;font-weight:800;color:#300b35;margin:0 0 7px}
+.zoz-promo h2 span{color:#a00079}
+.zoz-promo .promo-tagline{font-size:17px;font-weight:600;margin:0 0 20px;color:#3d1840}
+.zoz-promo-points{display:grid;gap:13px;margin:0 0 22px}
+.zoz-promo-point{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:#321536}
+.zoz-promo-point b{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;color:#85006b;background:linear-gradient(145deg,#fff,#f4d5ef);box-shadow:0 4px 12px rgba(128,0,104,.13);font-size:20px}
+.zoz-promo-cta{display:block;text-align:center;padding:13px 18px;border-radius:30px;background:linear-gradient(100deg,#d500a5,#76005e);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(164,0,126,.25)}
+main{width:100%;max-width:none!important;min-width:0;margin:0!important;padding:0!important}
+#successView{max-width:100%;border-radius:24px!important}
+#zozForm{position:relative;width:100%;min-width:0;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,245,253,.96))!important;border:1px solid #e8b9df!important;border-radius:28px!important;padding:clamp(19px,2.8vw,36px)!important;box-shadow:0 14px 38px rgba(94,0,76,.1),inset 0 0 24px rgba(247,218,242,.35)!important;backdrop-filter:blur(10px);gap:27px!important}
+#zozForm:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(130deg,#fff,#e7a6d9,#fff,#c875bb);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#zozForm section{min-width:0}
+#zozForm section>div:first-child{border-color:#ead0e5!important;padding-bottom:13px!important}
+#zozForm section>div:first-child>span{width:42px!important;height:42px!important;border-radius:14px!important;background:linear-gradient(145deg,#bd008e,#65004f)!important;box-shadow:0 5px 14px rgba(130,0,103,.2);font-size:17px!important}
+#zozForm h2,#zozForm h3{font-family:'Alexandria',sans-serif!important;color:#65004f!important;font-weight:800!important;line-height:1.8;letter-spacing:-.02em}
+#zozForm label{font-family:'Alexandria',sans-serif!important;color:#321536!important;font-weight:700!important;line-height:1.8;overflow-wrap:anywhere}
+#zozForm .zoz-field-wrap{display:flex;flex-direction:row-reverse;align-items:center;gap:9px;width:100%;min-width:0}
+#zozForm .zoz-field-wrap>input,#zozForm .zoz-field-wrap>select,#zozForm .zoz-field-wrap>textarea{flex:1;min-width:0}
+#zozForm .zoz-field-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#f5d9f0)!important;border:1px solid #efc9e7;color:#85006b;box-shadow:0 4px 12px rgba(112,0,91,.12)}
+#zozForm .zoz-field-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#zozForm input:not([type=checkbox]):not([type=radio]),#zozForm select,#zozForm textarea{display:block;width:100%;max-width:100%;min-width:0;min-height:49px;padding:11px 15px!important;border:1px solid #e6c9df!important;border-radius:15px!important;background:rgba(255,255,255,.95)!important;color:#321536!important;font-size:14px!important;font-weight:500!important;line-height:1.7!important;box-shadow:0 3px 9px rgba(75,0,63,.045)!important}
+#zozForm textarea{min-height:105px}
+#zozForm input:focus,#zozForm select:focus,#zozForm textarea:focus{outline:none!important;border-color:#bf5aa9!important;box-shadow:0 0 0 4px rgba(191,90,169,.13)!important}
+#zozForm input::placeholder,#zozForm textarea::placeholder{color:#a58aa0!important;opacity:1}
+#zozForm .source-card{border:1px solid #e6c9df!important;border-radius:15px!important;background:#fff!important}
+#zozForm .source-card.selected{border-color:#a00079!important;background:#fff1fb!important;box-shadow:0 5px 16px rgba(130,0,103,.12)!important}
+#zozForm button{font-family:'Alexandria',sans-serif!important;font-weight:700!important;touch-action:manipulation}
+#zozForm button[type=submit],#zozForm input[type=submit]{width:100%;min-height:58px;border:0!important;border-radius:30px!important;background:linear-gradient(105deg,#d600a5 0%,#970075 55%,#510044 100%)!important;color:#fff!important;box-shadow:0 9px 22px rgba(144,0,110,.25),inset 0 1px 0 rgba(255,255,255,.3)!important;font-weight:800!important;font-size:17px!important}
+#zozForm button[type=submit]:active{transform:translateY(1px)}
+#zozForm .grid{min-width:0}
+footer{color:#85617f!important}
+@media(max-width:900px){.zoz-page-layout{grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:15px;padding:18px 14px 30px}.zoz-promo{padding:22px 17px;min-height:680px}.zoz-location-bar{max-width:390px}}
+@media(max-width:700px){
+ .zoz-hero{padding:15px 13px!important}
+ .zoz-hero-inner{flex-direction:column;align-items:stretch;gap:12px}
+ .zoz-brand{justify-content:center;gap:12px;text-align:center}
+ .zoz-brand-mark{width:52px;height:57px;border-radius:13px}
+ .zoz-brand-copy h1{font-size:24px}
+ .zoz-brand-copy p{font-size:12px}
+ .zoz-location-bar{width:100%;max-width:none;padding:10px 12px;gap:10px}
+ .zoz-location-icon{width:38px;height:38px}
  .zoz-location-copy strong{font-size:12px}
  .zoz-location-copy span{font-size:10px}
- .zoz-hr-contact{grid-column:1/-1;border-inline-start:0;border-top:1px solid rgba(255,120,232,.65);padding:8px 0 0;flex-direction:row;justify-content:center;align-items:center;gap:9px}
- .zoz-hr-contact b{font-size:14px}
- main{padding:17px 10px 30px!important}
- #zozForm{padding:18px 13px!important;border-radius:22px!important;gap:24px!important}
- #zozForm section>div:first-child{gap:10px;padding-bottom:12px!important}
- #zozForm section>div:first-child>span{width:39px!important;height:39px!important;border-radius:12px!important;font-size:16px!important}
- #zozForm h2{font-size:15px!important}
- #zozForm section>div:first-child p{font-size:11px!important}
- #zozForm .grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .zoz-hr-contact{font-size:10px;padding-inline-start:9px}
+ .zoz-page-layout{display:flex;flex-direction:column;padding:14px 10px 25px;gap:14px}
+ .zoz-promo{min-height:0;padding:18px;border-radius:20px;display:block}
+ .zoz-promo:before{inset:0 0 0 0;clip-path:none}
+ .zoz-promo:after{top:35%;font-size:65px}
+ .zoz-promo-copy{padding:16px;border-radius:18px}
+ .zoz-promo h2{font-size:21px}
+ .zoz-promo .promo-tagline{font-size:14px;margin-bottom:12px}
+ .zoz-promo-points{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+ .zoz-promo-point{font-size:11px;gap:7px}
+ .zoz-promo-point b{width:34px;height:34px;font-size:16px}
+ .zoz-promo-cta{padding:10px;font-size:12px}
+ #zozForm{padding:17px 13px!important;border-radius:20px!important;gap:22px!important}
+ #zozForm section{display:flex!important;flex-direction:column!important;gap:13px!important}
+ #zozForm section>div:first-child{align-items:flex-start!important;gap:9px!important}
+ #zozForm section>div:first-child>div{flex:1!important;min-width:0}
+ #zozForm h2,#zozForm h3{font-size:15px!important;line-height:1.8!important}
+ #zozForm section>div:first-child p{font-size:11px!important;line-height:1.8!important}
+ #zozForm .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;width:100%!important}
  #zozForm .sm\:col-span-2{grid-column:1/-1!important}
  #zozForm label{font-size:12px!important;margin-bottom:5px!important}
- .zoz-field-wrap input:not([type=checkbox]):not([type=radio]),.zoz-field-wrap select,.zoz-field-wrap textarea,#zozForm input.zoz-input{min-height:55px!important;font-size:15px!important;padding:10px 56px 10px 12px!important;border-radius:15px!important}
- .zoz-field-icon{width:38px;height:38px;right:8px}
- .zoz-field-icon svg{width:20px;height:20px}
- .zoz-field-wrap:has(textarea) .zoz-field-icon{top:13px}
- #sourceCardsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
- #zozForm .source-card{padding:10px!important;gap:8px}
- #zozForm button[type=submit],#submitBtn{min-height:59px!important;font-size:17px!important}
+ #zozForm .zoz-field-icon{width:42px;height:42px}
+ #zozForm .zoz-field-icon svg{width:20px;height:20px}
+ #zozForm input:not([type=checkbox]):not([type=radio]),#zozForm select,#zozForm textarea{font-size:16px!important;min-height:47px!important;padding:10px 11px!important;border-radius:12px!important}
+ #zozForm button[type=submit],#zozForm input[type=submit]{width:100%!important;min-height:53px!important;font-size:14px!important}
+ #zozForm .flex.flex-wrap{gap:8px!important}
+ #zozForm .source-card{width:100%!important}
+ #successView{padding:19px 13px!important}
+ #submittedSummary{overflow-wrap:anywhere;word-break:break-word}
 }
-@media(max-width:380px){.zoz-brand{gap:9px}.zoz-brand-mark{width:55px;height:64px}.zoz-brand-copy h1{font-size:22px}.zoz-brand-copy p{font-size:10px}#zozForm{padding:15px 10px!important}#sourceCardsGrid{grid-template-columns:minmax(0,1fr)!important}}
-@media(prefers-reduced-motion:reduce){.zoz-hero:before{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:380px){.zoz-brand-copy h1{font-size:21px}.zoz-brand-copy p{font-size:11px}.zoz-promo-points{grid-template-columns:1fr}#zozForm{padding:13px 10px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ZOZ premium branded header -->
+  <!-- ZOZ branded recruitment header -->
   <header class="zoz-header-gradient zoz-hero text-white">
     <div class="zoz-hero-inner">
       <div class="zoz-brand">
@@ -293,8 +315,7 @@ main{width:100%;max-width:1040px!important;margin:0 auto!important;padding:36px 
         </div>
         <div class="zoz-brand-copy">
           <h1>شركة ZOZ</h1>
-          <div class="zoz-brand-divider"></div>
-          <p>استمارة التقديم لوظيفة مندوب مبيعات ميداني<br><span>(Outdoor Sales)</span></p>
+          <p>استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales)</p>
         </div>
       </div>
       <div class="zoz-location-bar">
@@ -308,9 +329,22 @@ main{width:100%;max-width:1040px!important;margin:0 auto!important;padding:36px 
         <div class="zoz-hr-contact"><small>HR</small><b dir="ltr">01041888484</b></div>
       </div>
     </div>
-  </header>r>
+  </header>
 
   <!-- Main Content -->
+  <div class="zoz-page-layout">
+    <aside class="zoz-promo" aria-label="انضم إلى فريق ZOZ">
+      <div class="zoz-promo-copy">
+        <h2>كن جزءًا من<br><span>فريقنا المتميز</span></h2>
+        <p class="promo-tagline">معًا نحقق المزيد ...</p>
+        <div class="zoz-promo-points">
+          <div class="zoz-promo-point"><b>↗</b><span>تطور وتطور مهني</span></div>
+          <div class="zoz-promo-point"><b>♟</b><span>بيئة عمل محفزة</span></div>
+          <div class="zoz-promo-point"><b>★</b><span>فريق عمل احترافي</span></div>
+        </div>
+        <div class="zoz-promo-cta">Build Your Future　➜</div>
+      </div>
+    </aside>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
 
     <!-- Success Banner -->
@@ -561,7 +595,7 @@ main{width:100%;max-width:1040px!important;margin:0 auto!important;padding:36px 
       </div>
     </section>
   </main>
-
+  </div>
   <footer class="text-center text-xs text-gray-500 py-6 space-y-2">
     <div>© شركة ZOZ — إدارة الموارد البشرية (HR)</div>
     <div>
