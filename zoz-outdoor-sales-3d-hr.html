@@ -72,7 +72,7 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 <footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
 </main>
 <div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="closeHR()">إغلاق ✕</button></div>
-<div id="hrLogin" class="hrlogin"><p>سجّلي الدخول بحساب HR المعتمد على Supabase.</p><input id="hrEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
+<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR"><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
 <div id="hrDashboard" hidden>
 <div class="hrrow" style="justify-content:flex-end"><button class="btn clear" onclick="logoutHR()">تسجيل الخروج</button></div>
 <div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
@@ -108,23 +108,22 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
 try{const res=await fetch('https://siaumvumrujtlfvgtamk.supabase.co/functions/v1/zoz-recruitment-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const result=await res.json().catch(()=>({}));if(!res.ok||result.ok!==true)throw new Error('تعذر تأكيد تسجيل الطلب. برجاء المحاولة مرة أخرى.');
 const hook=localStorage.getItem(HOOK_KEY);if(hook){try{await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});statusBox.textContent='تم تسجيل الطلب في نظام ZOZ وإرسال نسخة إلى رابط الربط المحفوظ.'}catch{statusBox.textContent='تم تسجيل الطلب في نظام ZOZ، وتعذر تأكيد إرسال نسخة رابط الربط الخارجي.'}}else{statusBox.textContent='تم استلام طلب التقديم وتسجيله بنجاح. سيتم فتح واتساب برسالة تأكيد جاهزة.'}const waText='تأكيد تقديم طلب توظيف لدى شركة ZOZ%0Aأؤكد أنني قمت بإرسال استمارة التقديم لوظيفة مندوب مبيعات ميداني (Outdoor Sales) بنجاح.%0Aالاسم: '+encodeURIComponent(d.name)+'%0Aرقم الهاتف: '+encodeURIComponent(d.phone)+'%0Aالمنطقة: '+encodeURIComponent(d.zone)+'%0Aمصدر الإعلان: '+encodeURIComponent(d.source)+'%0Aاسم الجروب/القناة: '+encodeURIComponent(d.groupName||'غير محدد')+'%0Aرقم متابعة HR: 01041888484';setTimeout(()=>{window.location.href='https://wa.me/201041888484?text='+waText},900);form.reset();
 }catch(err){statusBox.textContent=err.message||'حدث خطأ أثناء الإرسال. حاول مرة أخرى.'}finally{submitBtn.disabled=false;submitBtn.textContent='إرسال طلب التقديم　➜'}});
-function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrEmail').value='';document.getElementById('hrPassword').value='';document.getElementById('hrError').textContent='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
+function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrPassword').value='';document.getElementById('hrError').textContent='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
 function closeHR(){document.getElementById('hrOverlay').style.display='none'}
 async function loginHR(){
- const email=document.getElementById('hrEmail').value.trim(),password=document.getElementById('hrPassword').value;
+ const password=document.getElementById('hrPassword').value;
  const err=document.getElementById('hrError');err.textContent='';
- if(!email||!password){err.textContent='اكتبي البريد الإلكتروني وكلمة المرور.';return}
+ if(!password){err.textContent='اكتبي كلمة مرور HR.';return}
  const btn=document.querySelector('#hrLogin button');btn.disabled=true;btn.textContent='جارٍ التحقق...';
  try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  const {data:rows,error:readError}=await db.from('candidate_submissions').select('id,submitted_at,full_name,phone,position_applied,source,area,data,duplicate_status,is_duplicate').eq('tenant_id',TENANT_ID).eq('position_applied','مندوب مبيعات (Sales Outdoor)').order('submitted_at',{ascending:false}).limit(2000);
-  if(readError)throw readError;
-  centralLeads=rows||[];
+  const response=await fetch(SUPABASE_URL+'/functions/v1/zoz-hr-dashboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.ok!==true)throw new Error(result.error==='invalid_password'?'كلمة المرور غير صحيحة.':result.error==='rate_limited'?'محاولات كثيرة. انتظري 10 دقائق ثم حاولي مرة أخرى.':'تعذر التحقق من الدخول أو تحميل الطلبات.');
+  centralLeads=result.rows||[];
   document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;
   document.getElementById('webhookUrl').value=localStorage.getItem(HOOK_KEY)||'';
   renderAnalytics();
- }catch(e){await db.auth.signOut();err.textContent=e.message==='Invalid login credentials'?'بيانات الدخول غير صحيحة.':'تعذر الدخول أو قراءة الطلبات: '+(e.message||'تحققي من صلاحيات حساب HR.')}
+ }catch(e){err.textContent=e.message||'تعذر الدخول.'}
  finally{btn.disabled=false;btn.textContent='دخول آمن'}
 }
 async function logoutHR(){await db.auth.signOut();centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value=''}
