@@ -118,7 +118,7 @@ async function loginHR(){
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
-  const {data:rows,error:readError}=await db.from('candidate_submissions').select('id,submitted_at,full_name,phone,position_applied,source,area,data,duplicate_status,is_duplicate').eq('tenant_id',TENANT_ID).order('submitted_at',{ascending:false}).limit(2000);
+  const {data:rows,error:readError}=await db.from('candidate_submissions').select('id,submitted_at,full_name,phone,position_applied,source,area,data,duplicate_status,is_duplicate').eq('tenant_id',TENANT_ID).eq('position_applied','مندوب مبيعات (Sales Outdoor)').order('submitted_at',{ascending:false}).limit(2000);
   if(readError)throw readError;
   centralLeads=rows||[];
   document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;
