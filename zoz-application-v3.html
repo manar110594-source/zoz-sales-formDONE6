@@ -452,26 +452,94 @@ footer{color:#e9c1e2!important}
   <!-- Main Content -->
   <div class="zoz-page-layout">
     <aside class="zoz-promo" aria-label="انضم إلى فريق ZOZ">
-      <div class="zoz-promo-city" aria-hidden="true">
-        <svg viewBox="0 0 520 390" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <div class="zoz-promo-city zoz-courier-art" aria-hidden="true">
+        <svg viewBox="0 0 620 520" role="img" aria-label="مندوب توصيل على دراجة نارية" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="cityGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb8f1"/><stop offset=".45" stop-color="#6c1b86"/><stop offset="1" stop-color="#210b48"/></linearGradient>
-            <pattern id="cityWindows" width="23" height="28" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="10" height="13" rx="1" fill="#ffd7f7" opacity=".72"/></pattern>
+            <linearGradient id="zozBikeBody" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#ffb9f1"/><stop offset=".48" stop-color="#b82caa"/><stop offset="1" stop-color="#5b0c66"/>
+            </linearGradient>
+            <linearGradient id="zozBox" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#e95bd0"/><stop offset="1" stop-color="#690c72"/>
+            </linearGradient>
+            <filter id="zozGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-          <path d="M0 390V210L38 182 78 208V390Z" fill="#40105e" stroke="#ffb6ef" stroke-opacity=".65" stroke-width="3"/>
-          <path d="M15 218 38 197 65 218V390H15Z" fill="url(#cityWindows)"/>
-          <path d="M72 390V118L106 91 145 118V390Z" fill="url(#cityGlass)" stroke="#ffd0f5" stroke-opacity=".8" stroke-width="3"/>
-          <path d="M81 132H137V390H81Z" fill="url(#cityWindows)"/>
-          <path d="M142 390V42L190 12 239 42V390Z" fill="url(#cityGlass)" stroke="#ffe0fa" stroke-width="4"/>
-          <path d="M154 58H226V390H154Z" fill="url(#cityWindows)"/>
-          <path d="M239 390V158L277 127 316 158V390Z" fill="#4b176f" stroke="#ffb8ed" stroke-opacity=".8" stroke-width="3"/>
-          <path d="M250 171H305V390H250Z" fill="url(#cityWindows)"/>
-          <path d="M313 390V93L354 64 396 93V390Z" fill="url(#cityGlass)" stroke="#ffd0f5" stroke-opacity=".75" stroke-width="3"/>
-          <path d="M324 108H385V390H324Z" fill="url(#cityWindows)"/>
-          <path d="M393 390V203L430 174 468 203V390Z" fill="#351052" stroke="#ffb8ed" stroke-opacity=".7" stroke-width="3"/>
-          <path d="M404 215H457V390H404Z" fill="url(#cityWindows)"/>
-          <path d="M0 290Q115 250 210 295T520 268" fill="none" stroke="#ff8ee9" stroke-width="5" opacity=".55"/>
-          <path d="M0 305Q115 265 210 310T520 283" fill="none" stroke="#fff" stroke-width="1.5" opacity=".55"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M48 444 Q190 414 300 441 T572 426" stroke="#f7a5ec" stroke-width="3" opacity=".55"/>
+            <path d="M90 467 Q230 445 342 465 T565 453" stroke="#fff" stroke-width="1.5" opacity=".35"/>
+            <path d="M95 355 Q180 300 245 340 T370 323 T535 260" stroke="#ff9bea" stroke-width="3" stroke-dasharray="5 13" opacity=".8" filter="url(#zozGlow)"/>
+            <path d="M525 243 l10 17 -19 1" stroke="#ffb5ef" stroke-width="3"/>
+            <circle cx="96" cy="354" r="8" stroke="#ffd5f8" stroke-width="3"/>
+            <circle cx="372" cy="322" r="8" stroke="#ffd5f8" stroke-width="3"/>
+            <circle cx="535" cy="260" r="8" stroke="#ffd5f8" stroke-width="3"/>
+          </g>
+          <!-- Rear wheel -->
+          <circle cx="170" cy="408" r="67" fill="#26052f" stroke="#f8b5ef" stroke-width="7"/>
+          <circle cx="170" cy="408" r="48" fill="none" stroke="#bd64bd" stroke-width="3"/>
+          <circle cx="170" cy="408" r="10" fill="#ffd7f8"/>
+          <g stroke="#d98bd4" stroke-width="3" opacity=".9">
+            <path d="M170 360v96M122 408h96M136 374l68 68M204 374l-68 68"/>
+          </g>
+          <!-- Front wheel -->
+          <circle cx="468" cy="408" r="62" fill="#26052f" stroke="#f8b5ef" stroke-width="7"/>
+          <circle cx="468" cy="408" r="43" fill="none" stroke="#bd64bd" stroke-width="3"/>
+          <circle cx="468" cy="408" r="9" fill="#ffd7f8"/>
+          <g stroke="#d98bd4" stroke-width="3" opacity=".9">
+            <path d="M468 365v86M425 408h86M438 378l60 60M498 378l-60 60"/>
+          </g>
+          <!-- Motorcycle frame and body -->
+          <path d="M170 405 L260 330 L360 405 L468 408 L415 315 L340 315 L260 330"
+                stroke="#f6c0ef" stroke-width="12"/>
+          <path d="M232 343 Q275 300 348 306 L408 326 Q425 334 414 352 L368 375 L270 374 Q236 370 232 343Z"
+                fill="url(#zozBikeBody)" stroke="#ffd5f8" stroke-width="5"/>
+          <path d="M268 329 Q310 295 367 313 L390 331 L322 341Z" fill="#3b0b48" stroke="#f8b8ee" stroke-width="4"/>
+          <path d="M405 320 L448 302 L470 311 L447 333" stroke="#ffd4f7" stroke-width="7"/>
+          <path d="M445 302 L477 292" stroke="#ffd4f7" stroke-width="6"/>
+          <path d="M445 300 L457 281 L483 281" stroke="#ffd4f7" stroke-width="5"/>
+          <path d="M250 373 L232 404 L208 405" stroke="#f6c0ef" stroke-width="7"/>
+          <path d="M355 373 L375 405 L395 405" stroke="#f6c0ef" stroke-width="7"/>
+          <path d="M215 405 Q228 385 250 386" stroke="#ff9be9" stroke-width="5"/>
+          <path d="M414 351 L440 359 L455 388" stroke="#ffb6ef" stroke-width="6"/>
+          <path d="M432 359 L458 359" stroke="#fff" stroke-width="5"/>
+          <path d="M232 344 L214 322 L195 322" stroke="#ffd4f7" stroke-width="6"/>
+          <path d="M192 322 L179 310" stroke="#ffd4f7" stroke-width="5"/>
+          <path d="M177 310 L158 310" stroke="#ffd4f7" stroke-width="5"/>
+          <!-- Courier legs -->
+          <path d="M328 280 L354 335 L400 365" stroke="#1e092b" stroke-width="25"/>
+          <path d="M326 280 L352 335 L399 365" stroke="#f0a8e4" stroke-width="4"/>
+          <path d="M400 365 L424 378" stroke="#ffd5f8" stroke-width="14"/>
+          <path d="M286 282 L267 342 L220 365" stroke="#1e092b" stroke-width="24"/>
+          <path d="M267 342 L220 365" stroke="#f0a8e4" stroke-width="4"/>
+          <path d="M220 365 L202 376" stroke="#ffd5f8" stroke-width="13"/>
+          <!-- Courier torso and arm -->
+          <path d="M268 174 Q298 151 332 170 L361 235 L338 292 L274 286 L248 225Z"
+                fill="#31083d" stroke="#f8b5ef" stroke-width="6"/>
+          <path d="M278 185 L319 180 L341 232 L300 251 L270 224Z" fill="url(#zozBikeBody)" stroke="#ffd5f8" stroke-width="4"/>
+          <path d="M337 201 L390 258 L445 284" stroke="#2a0735" stroke-width="22"/>
+          <path d="M337 201 L390 258 L445 284" stroke="#f4b2e9" stroke-width="4"/>
+          <path d="M445 284 L466 278" stroke="#ffd5f8" stroke-width="12"/>
+          <path d="M271 207 L236 263 L207 286" stroke="#2a0735" stroke-width="20"/>
+          <path d="M271 207 L236 263 L207 286" stroke="#f4b2e9" stroke-width="4"/>
+          <path d="M207 286 L190 285" stroke="#ffd5f8" stroke-width="11"/>
+          <!-- Helmet and visor -->
+          <path d="M265 154 Q267 105 318 101 Q362 104 365 151 L350 177 L293 181 Q267 174 265 154Z"
+                fill="url(#zozBikeBody)" stroke="#ffe0fb" stroke-width="6"/>
+          <path d="M292 123 Q323 112 348 130 L350 151 L291 151Z" fill="#21072e" stroke="#f5b5e9" stroke-width="4"/>
+          <path d="M351 149 L374 159 L354 168" stroke="#ffe0fb" stroke-width="5"/>
+          <path d="M294 164 L344 164" stroke="#ffe0fb" stroke-width="4"/>
+          <!-- Branded delivery backpack -->
+          <path d="M206 174 Q207 158 226 157 L271 164 Q286 169 285 188 L276 272 Q272 291 253 290 L204 281 Q188 277 191 259Z"
+                fill="url(#zozBox)" stroke="#ffd8f8" stroke-width="6"/>
+          <path d="M207 178 L266 185 L260 263 L201 254Z" fill="none" stroke="#f5a8e7" stroke-width="3"/>
+          <path d="M219 195 L247 198 L247 229 L219 226Z" fill="#3b0845" stroke="#fff" stroke-width="2"/>
+          <text x="233" y="219" fill="#fff" font-size="17" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif">ZOZ</text>
+          <path d="M218 159 L222 143 Q225 133 237 135 L260 139 Q271 142 270 155" stroke="#ffd8f8" stroke-width="5"/>
+          <!-- small delivery parcel -->
+          <path d="M64 414 L102 397 L139 414 L101 435Z" fill="#f3b7e8" stroke="#fff" stroke-width="3"/>
+          <path d="M64 414v38l37 19v-36Z" fill="#a63a9a" stroke="#f8c8f2" stroke-width="3"/>
+          <path d="M101 435v36l38-19v-38Z" fill="#70216f" stroke="#f8c8f2" stroke-width="3"/>
+          <path d="M101 435v36" stroke="#fff" stroke-width="2"/>
         </svg>
       </div>
       <div class="zoz-promo-copy">
@@ -1128,5 +1196,62 @@ footer{color:#e9c1e2!important}
   color:#fff!important;
 }
 </style>
+
+<style id="zoz-final-courier-layout-fix">
+/* ZOZ final desktop/tablet layout and fully visible transparent courier artwork */
+html,body{background:#160018!important}
+body{background:
+ radial-gradient(ellipse at 4% 12%,rgba(255,35,205,.28),transparent 30%),
+ radial-gradient(ellipse at 92% 20%,rgba(135,0,160,.28),transparent 34%),
+ linear-gradient(135deg,#130019 0%,#31002f 50%,#16001f 100%)!important;color:#fff!important}
+.zoz-page-layout{background:transparent!important}
+.zoz-hero{background:linear-gradient(100deg,#300027 0%,#62004f 47%,#a40082 100%)!important}
+.zoz-hr-contact{font-size:15px!important;gap:3px!important;padding-inline-start:16px!important}
+.zoz-hr-contact small{font-size:12px!important;letter-spacing:.08em}
+.zoz-hr-contact b{font-size:clamp(16px,1.35vw,21px)!important;font-weight:900!important;letter-spacing:.3px!important}
+.zoz-promo{overflow:hidden!important}
+.zoz-promo-city.zoz-courier-art{position:absolute!important;z-index:1!important;inset:0 0 auto 0!important;width:100%!important;height:68%!important;opacity:1!important;overflow:visible!important;pointer-events:none!important}
+.zoz-promo-city.zoz-courier-art svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;overflow:visible!important}
+.zoz-promo-copy{position:relative!important;z-index:2!important;margin-top:auto!important}
+.zoz-promo:before{z-index:0!important}
+#zozForm,.zoz-card{background:linear-gradient(145deg,rgba(83,19,91,.78),rgba(42,5,56,.88))!important;border-color:rgba(255,151,239,.58)!important}
+#zozForm h2,#zozForm label{color:#fff!important}
+#zozForm p,#zozForm .text-gray-500,#zozForm .text-gray-600{color:#f0cce9!important}
+#zozForm input:not([type=checkbox]):not([type=radio]),#zozForm select,#zozForm textarea{background:rgba(255,235,252,.12)!important;color:#fff!important;border-color:rgba(255,174,239,.48)!important}
+#zozForm input::placeholder,#zozForm textarea::placeholder{color:#e7b8df!important}
+#zozForm select option{background:#3a073d!important;color:#fff!important}
+#zozForm .source-card{background:rgba(255,255,255,.08)!important}
+#zozForm .source-card div,#zozForm .source-card .font-bold,#zozForm .source-card .text-gray-900{color:#fff!important}
+#zozForm .source-card.selected{background:rgba(231,35,194,.23)!important}
+#groupDetailBox{background:linear-gradient(135deg,rgba(75,9,79,.94),rgba(43,4,58,.96))!important}
+@media(min-width:701px){
+ .zoz-page-layout{direction:ltr!important;display:grid!important;grid-template-columns:minmax(220px,29%) minmax(0,1fr)!important;gap:clamp(12px,1.6vw,24px)!important;align-items:stretch!important;padding:clamp(14px,1.8vw,28px)!important}
+ .zoz-promo{min-width:0!important;min-height:calc(100vh - 145px)!important;padding:clamp(16px,2vw,30px)!important}
+ .zoz-page-layout>main{min-width:0!important;width:100%!important;max-width:none!important;padding:0!important}
+ #zozForm{width:100%!important;max-width:none!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .zoz-page-layout{grid-template-columns:minmax(190px,25%) minmax(0,1fr)!important;gap:12px!important;padding:13px!important}
+ .zoz-promo{min-height:calc(100vh - 130px)!important;padding:14px!important}
+ .zoz-promo-city.zoz-courier-art{height:61%!important}
+ .zoz-promo-copy{padding:6px 0!important}
+ .zoz-promo h2{font-size:clamp(18px,2vw,25px)!important}
+ .zoz-promo-point{font-size:11px!important}
+ .zoz-promo-point b{width:34px!important;height:34px!important}
+ .zoz-hr-contact b{font-size:17px!important}
+ #zozForm{padding:clamp(14px,2vw,23px)!important}
+ #zozForm input:not([type=checkbox]):not([type=radio]),#zozForm select,#zozForm textarea{font-size:13px!important;min-height:43px!important}
+ #zozForm .zoz-field-icon{width:39px!important;height:39px!important}
+}
+@media(max-width:700px){
+ .zoz-page-layout{display:flex!important;flex-direction:column!important;direction:rtl!important}
+ .zoz-promo{min-height:390px!important;order:0!important;padding:16px!important}
+ .zoz-page-layout>main{order:1!important}
+ .zoz-promo-city.zoz-courier-art{height:67%!important;inset:0 0 auto 0!important}
+ .zoz-promo-copy{padding-top:0!important}
+ .zoz-hr-contact b{font-size:16px!important}
+}
+</style>
+
 </body>
 </html>
