@@ -185,6 +185,30 @@ img,svg,video,canvas{max-width:100%}
  #successView{padding:19px 13px!important}
  #submittedSummary{overflow-wrap:anywhere;word-break:break-word}
 }
+
+/* Landscape-first layout for laptops and tablets */
+@media (min-width:701px) and (max-width:1100px) and (orientation:landscape){
+  .zoz-page-layout{
+    width:100%!important;max-width:1600px!important;
+    grid-template-columns:minmax(210px,27vw) minmax(0,1fr)!important;
+    gap:14px!important;padding:18px 16px 28px!important;
+    align-items:stretch!important
+  }
+  .zoz-promo{min-height:calc(100vh - 190px)!important;padding:22px 16px!important;border-radius:22px!important}
+  .zoz-promo-copy{padding:16px 13px!important}
+  .zoz-promo h2{font-size:clamp(19px,2vw,27px)!important}
+  .zoz-promo .promo-tagline{font-size:14px!important;margin-bottom:12px!important}
+  .zoz-promo-points{gap:8px!important;margin-bottom:14px!important}
+  .zoz-page-layout>main{width:100%!important;max-width:none!important;min-width:0!important;padding:14px 0!important;margin:0!important}
+  #zozForm{padding:clamp(16px,2vw,26px)!important;gap:20px!important}
+  #zozForm .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  #zozForm .sm\\:col-span-2{grid-column:1/-1!important}
+  .zoz-hr-contact b{font-size:17px!important}
+}
+@media (min-width:1101px){
+  .zoz-page-layout>main{max-width:none!important;width:100%!important}
+}
+
 @media(max-width:380px){
  header h1{font-size:21px!important}
  header p{font-size:12px!important}
@@ -1058,12 +1082,31 @@ footer button{color:#e6c8e0!important}
       const waMessage = `Hello ${name}, we are pleased to contact you from ZOZ Company regarding your application for the Sales Representative position.`;
       const whatsappLink = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMessage)}` : "";
       const whatsappFormula = whatsappLink ? `=HYPERLINK("${whatsappLink}", "تواصل واتساب 💬")` : "";
+      const hrWhatsAppNumber = "201041888484"; // HR number: 01041888484
+      const hrWhatsAppMessage = [
+        "طلب تقديم جديد على استمارة ZOZ",
+        "",
+        "الاسم: " + name,
+        "رقم الهاتف: " + phone,
+        "السن: " + age,
+        "المؤهل: " + qualification,
+        "المنطقة: " + finalZone,
+        "مستوى الخبرة: " + experienceLevel,
+        "وقت المقابلة المناسب: " + preferredTime,
+        "",
+        "تم حفظ الطلب بنجاح في PeopleCore HR."
+      ].join("\n");
+      const hrWhatsAppUrl = "https://wa.me/" + hrWhatsAppNumber + "?text=" + encodeURIComponent(hrWhatsAppMessage);
       const payload = {
         name, fullName: name, phone, whatsappLink, whatsappFormula, age,
         qualification, qualificationDetails, zone: finalZone, address,
         experienceLevel, experience, preferredTime, source, groupName, website,
         submittedAt: new Date().toISOString()
       };
+
+      // Open a tab during the submit click so the browser does not block WhatsApp after the async save.
+      let hrWhatsAppWindow = null;
+      try { hrWhatsAppWindow = window.open("about:blank", "_blank"); } catch (_) {}
 
       try {
         const response = await fetch("https://siaumvumrujtlfvgtamk.supabase.co/functions/v1/zoz-recruitment-submit", {
@@ -1084,6 +1127,12 @@ footer button{color:#e6c8e0!important}
         }
 
         updateLocalGroupStats(source, groupName);
+        if (hrWhatsAppWindow && !hrWhatsAppWindow.closed) {
+          hrWhatsAppWindow.location.href = hrWhatsAppUrl;
+        } else {
+          // Popup-blocker fallback: open WhatsApp in the current tab after the record is safely saved.
+          window.location.href = hrWhatsAppUrl;
+        }
         form.classList.add("hidden");
         document.getElementById("successView").classList.remove("hidden");
         document.getElementById("syncStatusBadge").textContent = "حالة الإرسال: تم الحفظ بنجاح في PeopleCore HR";
@@ -1103,6 +1152,7 @@ footer button{color:#e6c8e0!important}
         `;
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
+        if (hrWhatsAppWindow && !hrWhatsAppWindow.closed) hrWhatsAppWindow.close();
         console.error("PeopleCore recruitment submission failed:", err);
         alert(err.message || "تعذر إرسال طلب التقديم. يرجى المحاولة مرة أخرى.");
       } finally {
