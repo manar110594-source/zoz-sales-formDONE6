@@ -146,7 +146,7 @@ function december2026Leads(){
 function renderAnalytics(){
  const a=december2026Leads(),counts={};
  const sourceLabels={'فيسبوك (Facebook)':'Facebook','فيسبوك':'Facebook','فيس بوك':'Facebook','واتساب (WhatsApp)':'WhatsApp','واتساب':'WhatsApp','واتس اب':'WhatsApp','واتسآب':'WhatsApp','تليجرام (Telegram)':'Telegram','تليجرام':'Telegram','تلجرام':'Telegram','لينكدإن (LinkedIn)':'LinkedIn','لينكدإن':'LinkedIn','لينكدان':'LinkedIn','انستجرام':'Instagram','إنستجرام':'Instagram','انستغرام':'Instagram','إنستغرام':'Instagram','انستجرام (Instagram)':'Instagram','Instagram':'Instagram','اعلان ممول':'Sponsored Advertisement','إعلان ممول':'Sponsored Advertisement','سوشيال ميديا':'Social Media','ترشيح من صديق / موظف':'Friend / Employee Referral','مصدر آخر':'Other Source','غير محدد':'Not specified'};
- const normalizeSource=v=>{const raw=String(v||'Not specified').trim().replace(/\\s+/g,' ');return sourceLabels[raw]||raw};
+ const normalizeSource=v=>{const raw=String(v||'Not specified').normalize('NFKC').trim().replace(/\s+/g,' ');if(/لينكد/.test(raw)||/linkedin/i.test(raw))return 'LinkedIn';if(/واتس/.test(raw))return 'WhatsApp';if(/فيس\s?بوك/.test(raw))return 'Facebook';if(/تي?لي?جرام|تلجرام/.test(raw))return 'Telegram';if(/انست|إنستغ/.test(raw))return 'Instagram';return sourceLabels[raw]||raw};
  a.forEach(x=>{const raw=x.source||x.data?.source||'غير محدد';const s=normalizeSource(raw);counts[s]=(counts[s]||0)+1});
  const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);
  document.getElementById('totalCount').textContent=a.length;
