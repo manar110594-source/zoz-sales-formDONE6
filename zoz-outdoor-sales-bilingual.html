@@ -335,7 +335,9 @@ html[dir="ltr"] .sectionhead{text-align:left}html[dir="ltr"] label{text-align:le
    const p=n.parentElement;if(!p||p.closest('script,style'))return;
    if(!seen.has(n))seen.set(n,n.nodeValue);
    const original=seen.get(n), key=original.trim();
-   if(dict[key]) n.nodeValue=original.replace(key,dict[key]);
+   const activeLang=localStorage.getItem('ZOZ_FORM_LANGUAGE')||'ar';
+   if(activeLang==='en'&&dict[key]) n.nodeValue=original.replace(key,dict[key]);
+   else if(activeLang==='ar') n.nodeValue=original;
    return;
   }
   if(n.nodeType!==Node.ELEMENT_NODE||n.matches('script,style'))return;
@@ -343,21 +345,29 @@ html[dir="ltr"] .sectionhead{text-align:left}html[dir="ltr"] label{text-align:le
    if(!n.hasAttribute(a))return;
    let m=attrSeen.get(n)||{};
    if(!(a in m)){m[a]=n.getAttribute(a);attrSeen.set(n,m)}
-   if(dict[m[a]])n.setAttribute(a,dict[m[a]]);
+   const activeLang=localStorage.getItem('ZOZ_FORM_LANGUAGE')||'ar';
+   if(activeLang==='en'&&dict[m[a]])n.setAttribute(a,dict[m[a]]);
+   else if(activeLang==='ar')n.setAttribute(a,m[a]);
   });
   n.childNodes.forEach(translateNode);
  }
  function apply(){
-  document.documentElement.lang='en';document.documentElement.dir='ltr';
-  document.body.lang='en';document.body.dir='ltr';
+  const activeLang=localStorage.getItem('ZOZ_FORM_LANGUAGE')||'ar';
+  document.documentElement.lang=activeLang;document.documentElement.dir=activeLang==='ar'?'rtl':'ltr';
+  document.body.lang=activeLang;document.body.dir=activeLang==='ar'?'rtl':'ltr';
   document.title='ZOZ | Job Application — Outdoor Sales';
   translateNode(document.body);
-  /* Force the education-details placeholder to English by field name. */
   const educationDetails=document.querySelector('input[name="qualificationDetails"]');
-  if(educationDetails) educationDetails.setAttribute('placeholder','e.g. B.Com. in Business Administration, Bachelor of Laws, or a third-year Information Systems student.');
-  const toggle=document.getElementById('zozLangToggle');if(toggle)toggle.remove();
+  if(educationDetails){
+   if(activeLang==='en')educationDetails.setAttribute('placeholder','e.g. B.Com. in Business Administration, Bachelor of Laws, or a third-year Information Systems student.');
+   else educationDetails.setAttribute('placeholder','مثال: بكالوريوس تجارة قسم إدارة أعمال — أو ليسانس حقوق — أو طالب بالفرقة الثالثة نظم ومعلومات');
+  }
+  const toggle=document.getElementById('zozLangToggle');
+  if(toggle)toggle.textContent=activeLang==='ar'?'English':'العربية';
  }
  apply();
+ const toggle=document.getElementById('zozLangToggle');
+ if(toggle)toggle.addEventListener('click',()=>setTimeout(apply,0));
  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(translateNode))).observe(document.body,{subtree:true,childList:true});
 })();
 </script>
