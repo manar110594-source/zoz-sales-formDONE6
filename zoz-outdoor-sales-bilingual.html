@@ -76,7 +76,7 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 <div id="hrDashboard" hidden>
 
 <div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
-<div class="hrsection"><h3>تحليل مصادر التقديم</h3><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
+<div class="hrsection"><h3>تحليل مصادر التقديم — ديسمبر 2026 فقط</h3><div class="caption">December 1–31, 2026</div><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
 <div class="hrsection"><h3>إعدادات الربط الخارجي</h3><p>ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.</p>
 <label>رابط Google Apps Script / Webhook</label><input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
 <div class="hrrow"><button class="btn send" onclick="saveWebhook()">حفظ رابط الربط</button><button class="btn clear" onclick="copyFormLink()">نسخ رابط الفورم</button><span id="webhookStatus" style="font-size:12px"></span></div>
@@ -134,19 +134,30 @@ async function loginHR(){
  finally{btn.disabled=false;btn.textContent='دخول آمن'}
 }
 async function logoutHR(){try{await db.auth.signOut()}catch(_){}centralLeads=[];document.getElementById('hrDashboard').hidden=true;document.getElementById('hrLogin').hidden=false;document.getElementById('hrPassword').value='';closeHR()}
+function december2026Leads(){
+ const monthStart=Date.UTC(2026,11,1),monthEnd=Date.UTC(2027,0,1);
+ return centralLeads.filter(x=>{
+  const raw=x.submitted_at||x.created_at||x.submittedAt||x.data?.submittedAt||x.data?.submitted_at;
+  if(!raw)return false;
+  const t=Date.parse(raw);
+  return Number.isFinite(t)&&t>=monthStart&&t<monthEnd;
+ });
+}
 function renderAnalytics(){
- const a=centralLeads,counts={};a.forEach(x=>{const s=x.source||x.data?.source||'غير محدد';counts[s]=(counts[s]||0)+1});
+ const a=december2026Leads(),counts={};
+ const sourceLabels={'فيسبوك (Facebook)':'Facebook','واتساب (WhatsApp)':'WhatsApp','تليجرام (Telegram)':'Telegram','لينكدإن (LinkedIn)':'LinkedIn','ترشيح من صديق / موظف':'Friend / Employee Referral','مصدر آخر':'Other Source','غير محدد':'Not specified'};
+ a.forEach(x=>{const raw=x.source||x.data?.source||'غير محدد';const s=sourceLabels[raw]||raw;counts[s]=(counts[s]||0)+1});
  const sorted=Object.entries(counts).sort((x,y)=>y[1]-x[1]);
  document.getElementById('totalCount').textContent=a.length;
  document.getElementById('topSource').textContent=sorted[0]?.[0]||'—';
- document.getElementById('groupsCount').textContent=new Set(a.map(x=>x.data?.groupName||x.data?.sourceGroup).filter(Boolean)).size;
+ document.getElementById('groupsCount').textContent=new Set(a.map(x=>x.group_name||x.data?.groupName||x.data?.sourceGroup).filter(Boolean)).size;
  const max=sorted[0]?.[1]||1;
- document.getElementById('sourceBars').innerHTML=sorted.length?sorted.map(([s,n])=>'<div class="barrow"><span>'+escapeHTML(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<p>لا توجد طلبات في قاعدة البيانات حتى الآن.</p>';
+ document.getElementById('sourceBars').innerHTML=sorted.length?sorted.map(([s,n])=>'<div class="barrow"><span>'+escapeHTML(s)+'</span><div class="bar"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<p>No applications found for December 2026.</p>';
 }
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveWebhook(){const v=document.getElementById('webhookUrl').value.trim();if(v&&!/^https:\/\//i.test(v)){document.getElementById('webhookStatus').textContent='الرابط يجب أن يبدأ بـ https://';return}if(v)localStorage.setItem(HOOK_KEY,v);else localStorage.removeItem(HOOK_KEY);document.getElementById('webhookStatus').textContent=v?'تم حفظ رابط الربط على هذا المتصفح':'تم مسح رابط الربط'}
 function copyFormLink(){navigator.clipboard?.writeText(location.href);document.getElementById('webhookStatus').textContent='تم نسخ رابط الفورم'}
-function exportLeads(){const a=centralLeads;if(!a.length){alert('لا توجد طلبات متاحة للتنزيل');return}const cols=['submitted_at','full_name','phone','position_applied','source','area','duplicate_status'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-central-applications.csv';l.click();URL.revokeObjectURL(u)}
+function exportLeads(){const a=december2026Leads();if(!a.length){alert('لا توجد طلبات متاحة للتنزيل');return}const cols=['submitted_at','full_name','phone','position_applied','source','area','duplicate_status'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-central-applications.csv';l.click();URL.revokeObjectURL(u)}
 function clearLocalStats(){alert('لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.')}
 </script>
 <style>
