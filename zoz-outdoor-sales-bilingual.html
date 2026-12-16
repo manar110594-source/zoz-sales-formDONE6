@@ -333,6 +333,9 @@ html[dir="ltr"] .sectionhead{text-align:left}html[dir="ltr"] label{text-align:le
   document.body.lang='en';document.body.dir='ltr';
   document.title='ZOZ | Job Application — Outdoor Sales';
   translateNode(document.body);
+  /* Force the education-details placeholder to English by field name. */
+  const educationDetails=document.querySelector('input[name="qualificationDetails"]');
+  if(educationDetails) educationDetails.setAttribute('placeholder','e.g. B.Com. in Business Administration, Bachelor of Laws, or a third-year Information Systems student.');
   const toggle=document.getElementById('zozLangToggle');if(toggle)toggle.remove();
  }
  apply();
