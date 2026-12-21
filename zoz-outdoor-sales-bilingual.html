@@ -72,11 +72,11 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 <footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
 </main>
 <div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="logoutHR()">تسجيل الخروج</button></div>
-<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية بحساب HRMIGO.</p><input id="hrEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" required><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور" required><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
+<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR" required><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
 <div id="hrDashboard" hidden>
 
 <div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
-<div class="hrsection"><h3>Application Source Analysis — December 2026 Only</h3><div class="caption">December 1–31, 2026</div><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من حساب HR وصلاحياته؛ لا يتم تخزين كلمات المرور أو بيانات الطلبات في هذا المتصفح.</p></div>
+<div class="hrsection"><h3>Application Source Analysis — December 2026 Only</h3><div class="caption">December 1–31, 2026</div><div id="sourceBars"></div><p>ملاحظة: البيانات تُقرأ مباشرة من قاعدة ZOZ المركزية بعد التحقق من كلمة مرور HR على الخادم؛ لا يتم تخزين كلمة المرور في هذا المتصفح.</p></div>
 <div class="hrsection"><h3>إعدادات الربط الخارجي</h3><p>ضعي هنا رابط Google Apps Script المنشور كتطبيق ويب (Web App URL)، أو رابط Webhook الخاص بتطبيقك. بعد الحفظ، سترسل الفورم نسخة من كل طلب جديد إلى الرابط بالإضافة إلى نظام استقبال ZOZ الحالي.</p>
 <label>رابط Google Apps Script / Webhook</label><input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
 <div class="hrrow"><button class="btn send" onclick="saveWebhook()">حفظ رابط الربط</button><button class="btn clear" onclick="copyFormLink()">نسخ رابط الفورم</button><span id="webhookStatus" style="font-size:12px"></span></div>
@@ -118,23 +118,20 @@ const hook=localStorage.getItem(HOOK_KEY);if(hook){try{await fetch(hook,{method:
 function openHR(){document.getElementById('hrOverlay').style.display='block';document.getElementById('hrPassword').value='';document.getElementById('hrError').textContent='';document.getElementById('hrLogin').hidden=false;document.getElementById('hrDashboard').hidden=true}
 function closeHR(){document.getElementById('hrOverlay').style.display='none'}
 async function loginHR(){
- const email=document.getElementById('hrEmail').value.trim();
  const password=document.getElementById('hrPassword').value;
  const err=document.getElementById('hrError');err.textContent='';
- if(!email||!password){err.textContent='اكتبي البريد الإلكتروني وكلمة المرور.';return}
+ if(!password){err.textContent='اكتبي كلمة مرور HR.';return}
  const btn=document.querySelector('#hrLogin button');btn.disabled=true;btn.textContent='جارٍ التحقق...';
  try{
-  const {data:authData,error:authError}=await db.auth.signInWithPassword({email,password});
-  if(authError||!authData?.session?.access_token)throw new Error('بيانات الدخول غير صحيحة أو تعذر تسجيل الدخول.');
-  const response=await fetch(SUPABASE_URL+'/functions/v1/zoz-hr-dashboard',{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/zoz-hr-password-login',{
    method:'POST',
-   headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+authData.session.access_token},
-   body:JSON.stringify({tenant_id:TENANT_ID})
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},
+   body:JSON.stringify({password})
   });
   const result=await response.json().catch(()=>({}));
+  if(response.status===429)throw new Error('محاولات كثيرة. انتظري 10 دقائق ثم حاولي مرة أخرى.');
   if(!response.ok||result.ok!==true){
-   await db.auth.signOut();
-   throw new Error(response.status===401?'الحساب غير مصرح له بدخول لوحة HR لهذه الشركة.':response.status===403?'ليس لديك صلاحية إدارة طلبات هذه الشركة.':'تعذر تحميل الطلبات. حاولي مرة أخرى.');
+   throw new Error(response.status===401?'كلمة المرور غير صحيحة.':'تعذر التحقق من الدخول أو تحميل الطلبات.');
   }
   centralLeads=result.rows||[];
   document.getElementById('hrLogin').hidden=true;document.getElementById('hrDashboard').hidden=false;
