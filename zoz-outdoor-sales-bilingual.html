@@ -70,10 +70,10 @@ footer{text-align:center;color:#fff;font-size:13px;padding:20px 0 0;text-shadow:
 <div class="fields"><div class="field"><label>مصدر الإعلان <i>*</i></label><select name="source" id="source" required><option value="">اختر المصدر</option><option>فيسبوك (Facebook)</option><option>واتساب (WhatsApp)</option><option>تليجرام (Telegram)</option><option>لينكدإن (LinkedIn)</option><option>ترشيح من صديق / موظف</option><option>مصدر آخر</option></select></div><div class="field"><label>اسم الجروب / القناة / جهة الترشيح <i>*</i></label><select id="sourceGroup" required disabled><option value="">اختاري مصدر الإعلان أولاً</option></select></div><div class="field full" id="groupOtherWrap" hidden><label>اكتبي اسم الجروب أو القناة أو المصدر <i>*</i></label><input id="groupOther" placeholder="اكتبي الاسم بالتحديد"></div></div></section>
 <div class="actions"><button class="btn send" id="submitBtn" type="submit">إرسال طلب التقديم　➜</button><button class="btn clear" type="reset">مسح البيانات　↻</button></div><div id="status" role="status"></div>
 </form></div>
-<footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" onclick="openHR()">دخول HR</button></footer>
+<footer>© شركة ZOZ — إدارة الموارد البشرية (HR)<br><button type="button" id="hrOpenButton">دخول HR</button></footer>
 </main>
 <div id="hrOverlay"><div class="hrbox"><div class="hrtop"><h2>لوحة إدارة الموارد البشرية — ZOZ</h2><button class="close" onclick="logoutHR()">تسجيل الخروج</button></div>
-<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR" required><button class="btn send" onclick="loginHR()">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
+<div id="hrLogin" class="hrlogin"><p>دخول إدارة الموارد البشرية — كلمة المرور فقط.</p><input id="hrPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور HR" aria-label="كلمة مرور HR" required><button class="btn send" id="hrLoginButton" type="button">دخول آمن</button><div id="hrError" style="color:#ffb0c2;font-size:12px"></div></div>
 <div id="hrDashboard" hidden>
 
 <div class="hrgrid"><div class="metric"><b id="totalCount">0</b><span>إجمالي الطلبات المركزية</span></div><div class="metric"><b id="topSource">—</b><span>أكثر مصدر جذبًا</span></div><div class="metric"><b id="groupsCount">0</b><span>مجموعات / قنوات مسجلة</span></div></div>
@@ -225,6 +225,11 @@ function saveWebhook(){const v=document.getElementById('webhookUrl').value.trim(
 function copyFormLink(){navigator.clipboard?.writeText(location.href);document.getElementById('webhookStatus').textContent='تم نسخ رابط الفورم'}
 function exportLeads(){const a=december2026Leads();if(!a.length){alert('لا توجد طلبات متاحة للتنزيل');return}const cols=['submitted_at','full_name','phone','position_applied','source','area','duplicate_status'];const csv='\uFEFF'+[cols.join(','),...a.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='ZOZ-central-applications.csv';l.click();URL.revokeObjectURL(u)}
 function clearLocalStats(){alert('لا توجد إحصائيات محلية لمسحها؛ البيانات محفوظة مركزيًا في قاعدة ZOZ.')}
+
+// Bind HR controls directly so standalone and embedded form use the same reliable handlers.
+document.getElementById('hrOpenButton')?.addEventListener('click',openHR);
+document.getElementById('hrLoginButton')?.addEventListener('click',loginHR);
+document.getElementById('hrPassword')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();loginHR();}});
 </script>
 <style>
 #zozLangToggle{position:fixed;top:16px;left:18px;z-index:99999;border:1px solid #f3b5ff;border-radius:999px;padding:9px 17px;background:linear-gradient(120deg,#ef35f2,#641078);color:#fff;font:900 14px Cairo,Arial;box-shadow:0 8px 24px #12001a99;cursor:pointer}
