@@ -39,10 +39,10 @@ test("HR panel uses password-only access and keeps the bilingual form toggle", (
 
 
 test("all inline ZOZ form JavaScript blocks parse without syntax errors", () => {
-  const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   const scripts = blocks.filter(([, attrs, body]) =>
-    !/\\bsrc\\s*=/.test(attrs) &&
-    !/\\btype\\s*=\\s*["']?(?:application\\/json|application\\/ld\\+json|text\\/template)/i.test(attrs) &&
+    !/\bsrc\s*=/.test(attrs) &&
+    !/\btype\s*=\s*["']?(?:application\/json|application\/ld\+json|text\/template)/i.test(attrs) &&
     body.trim()
   );
   assert.ok(scripts.length > 0, "inline JavaScript blocks exist");
