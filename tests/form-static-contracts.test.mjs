@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const html = await readFile(new URL("../zoz-outdoor-sales-bilingual.html", import.meta.url), "utf8");
 
@@ -34,4 +35,16 @@ test("HR panel uses password-only access and keeps the bilingual form toggle", (
   assert.match(html, /id="hrPassword" type="password"/);
   assert.match(html, /id="zozLangToggle"/);
   assert.match(html, /function apply\(\)/);
+});
+
+
+test("all inline ZOZ form JavaScript blocks parse without syntax errors", () => {
+  const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = blocks.filter(([, attrs, body]) =>
+    !/\\bsrc\\s*=/.test(attrs) &&
+    !/\\btype\\s*=\\s*["']?(?:application\\/json|application\\/ld\\+json|text\\/template)/i.test(attrs) &&
+    body.trim()
+  );
+  assert.ok(scripts.length > 0, "inline JavaScript blocks exist");
+  scripts.forEach(([, , body], index) => new vm.Script(body, { filename: `zoz-form-inline-${index}.js` }));
 });
